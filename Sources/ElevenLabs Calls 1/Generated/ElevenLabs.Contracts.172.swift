@@ -1,0 +1,28 @@
+public import ElevenLabs_Contracts_1
+import ElevenLabs_Contracts_6
+public import ElevenLabs_Types
+public import JSON
+
+extension ElevenLabs.Path.V1.Convai.Agents.Item {
+    public struct Drafts: Sendable {
+        package let contract: ElevenLabsContracts.API
+        package let agentId: String
+    }
+}
+
+extension ElevenLabs.Path.V1.Convai.Agents.Item {
+    public var drafts: ElevenLabs.Path.V1.Convai.Agents.Item.Drafts { .init(contract: contract, agentId: agentId) }
+}
+
+extension ElevenLabs.Path.V1.Convai.Agents.Item.Drafts {
+    public func create(
+        _ query: ElevenLabsContracts1.V1.Convai.Agents.Drafts.Request.CreateQuery,
+        _ request: ElevenLabsContracts1.V1.Convai.Agents.Drafts.Request.Create
+    ) async throws(ElevenLabs.Failure) -> JSON {
+        try await self.contract.v1.convai.agents.drafts.create(agentId: self.agentId, query, request)
+    }
+
+    public func delete(branchId: String) async throws(ElevenLabs.Failure) -> JSON {
+        try await self.contract.v1.convai.agents.drafts.delete(agentId: self.agentId, ElevenLabsContracts1.V1.Convai.Agents.Drafts.Request.DeleteQuery(branchId: branchId))
+    }
+}

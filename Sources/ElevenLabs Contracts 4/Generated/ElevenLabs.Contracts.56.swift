@@ -1,0 +1,287 @@
+public import Byte
+import Coder_Macros
+public import ElevenLabs_Types
+public import ElevenLabs_Types_5
+public import Form
+public import Form_Macros
+public import HTTP
+public import HTTP_Router
+public import HTTP_Router_Form
+public import HTTP_Router_Interface
+import HTTP_Router_JSON
+public import HTTP_Router_Reply
+public import HTTP_Router_Stream
+public import IETF_RFC_9110
+public import Interface
+public import JSON
+public import JSON_Macros
+
+extension ElevenLabsContracts4.V1.Music {
+    @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
+    public struct Stream: Stream.Interface, Sendable {
+        public protocol Interface {
+            func create(
+                _ query: ElevenLabsContracts4.V1.Music.Stream.Request.CreateQuery,
+                _ request: ElevenLabsContracts4.V1.Music.Stream.Request.Create
+            ) async throws(ElevenLabs.Failure) -> HTTP.Reply.Message<ElevenLabsContracts4.V1.Music.Stream.Reply.CreateHeaders, HTTP.Stream<[Byte], ElevenLabs.Failure>>
+        }
+    }
+}
+
+extension ElevenLabsContracts4.V1.Music.Stream: HTTP.Interface {}
+
+extension ElevenLabsContracts4.V1.Music.Stream.Create: HTTP.Headed {
+    public typealias Part = [Byte]
+
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v1/music/stream"
+        HTTP.Header.Exact<HTTP.Router.Request>(.accept, .init(unchecked: "audio/*"))
+        HTTP.Query.form(ElevenLabsContracts4.V1.Music.Stream.Request.CreateQuery.self)
+        HTTP.Body.json(ElevenLabsContracts4.V1.Music.Stream.Request.Create.self)
+    }
+
+    public static var stream: HTTP.Reply.Stream { .init(.bytes(type: "audio", subtype: "*")) }
+
+    public static var parts: HTTP.Reply.Stream.Parts<Part> { .bytes }
+
+    public static var headers: HTTP.Header.Form<HTTP.Router.Response, ElevenLabsContracts4.V1.Music.Stream.Reply.CreateHeaders> {
+        HTTP.Header.reply(ElevenLabsContracts4.V1.Music.Stream.Reply.CreateHeaders.self)
+    }
+}
+
+extension ElevenLabsContracts4.V1.Music.Stream {
+    public enum Request {}
+}
+
+extension ElevenLabsContracts4.V1.Music.Stream.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        public var outputFormat: ElevenLabsContracts4.V1.Music.Stream.Request.CreateQuery.OutputFormat?
+        public var enableLogging: Bool?
+
+        public init(outputFormat: ElevenLabsContracts4.V1.Music.Stream.Request.CreateQuery.OutputFormat? = nil, enableLogging: Bool? = nil) {
+            self.outputFormat = outputFormat
+            self.enableLogging = enableLogging
+        }
+    }
+}
+
+extension ElevenLabsContracts4.V1.Music.Stream.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Create: Hashable, Sendable, JSON.Coded {
+        public var prompt: String?
+        public var generationMode: ElevenLabsContracts4.V1.Music.Stream.Request.Create.GenerationMode?
+        public var musicPrompt: ElevenLabs.MusicPrompt?
+        public var lyricsText: String?
+        public var compositionPlan: ElevenLabsContracts4.V1.Music.Stream.Request.Create.CompositionPlan?
+        public var musicLengthMs: Int64?
+        public var modelId: ElevenLabsContracts4.V1.Music.Stream.Request.Create.ModelId?
+        public var seed: Int64?
+        public var forceInstrumental: Bool?
+        public var finetuneId: String?
+        public var finetuneStrength: Double?
+        public var usePhoneticNames: Bool?
+        public var storeForInpainting: Bool?
+
+        public init(
+            prompt: String? = nil,
+            generationMode: ElevenLabsContracts4.V1.Music.Stream.Request.Create.GenerationMode? = nil,
+            musicPrompt: ElevenLabs.MusicPrompt? = nil,
+            lyricsText: String? = nil,
+            compositionPlan: ElevenLabsContracts4.V1.Music.Stream.Request.Create.CompositionPlan? = nil,
+            musicLengthMs: Int64? = nil,
+            modelId: ElevenLabsContracts4.V1.Music.Stream.Request.Create.ModelId? = nil,
+            seed: Int64? = nil,
+            forceInstrumental: Bool? = nil,
+            finetuneId: String? = nil,
+            finetuneStrength: Double? = nil,
+            usePhoneticNames: Bool? = nil,
+            storeForInpainting: Bool? = nil
+        ) {
+            self.prompt = prompt
+            self.generationMode = generationMode
+            self.musicPrompt = musicPrompt
+            self.lyricsText = lyricsText
+            self.compositionPlan = compositionPlan
+            self.musicLengthMs = musicLengthMs
+            self.modelId = modelId
+            self.seed = seed
+            self.forceInstrumental = forceInstrumental
+            self.finetuneId = finetuneId
+            self.finetuneStrength = finetuneStrength
+            self.usePhoneticNames = usePhoneticNames
+            self.storeForInpainting = storeForInpainting
+        }
+    }
+}
+
+extension ElevenLabsContracts4.V1.Music.Stream {
+    public enum Reply {}
+}
+
+extension ElevenLabsContracts4.V1.Music.Stream.Reply {
+    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+        public var songId: String?
+
+        public init(songId: String? = nil) {
+            self.songId = songId
+        }
+    }
+}
+
+extension ElevenLabsContracts4.V1.Music.Stream.Request.CreateQuery.OutputFormat {
+    public var description: String { rawValue }
+}
+
+extension ElevenLabsContracts4.V1.Music.Stream.Request.CreateQuery {
+    public enum OutputFormat: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case auto
+        case mp348000128 = "mp3_48000_128"
+        case mp348000192 = "mp3_48000_192"
+        case mp348000240 = "mp3_48000_240"
+        case mp348000320 = "mp3_48000_320"
+        case mp32205032 = "mp3_22050_32"
+        case mp32400048 = "mp3_24000_48"
+        case mp34410032 = "mp3_44100_32"
+        case mp34410064 = "mp3_44100_64"
+        case mp34410096 = "mp3_44100_96"
+        case mp344100128 = "mp3_44100_128"
+        case mp344100192 = "mp3_44100_192"
+        case pcm8000 = "pcm_8000"
+        case pcm16000 = "pcm_16000"
+        case pcm22050 = "pcm_22050"
+        case pcm24000 = "pcm_24000"
+        case pcm32000 = "pcm_32000"
+        case pcm44100 = "pcm_44100"
+        case pcm48000 = "pcm_48000"
+        case ulaw8000 = "ulaw_8000"
+        case alaw8000 = "alaw_8000"
+        case opus4800032 = "opus_48000_32"
+        case opus4800064 = "opus_48000_64"
+        case opus4800096 = "opus_48000_96"
+        case opus48000128 = "opus_48000_128"
+        case opus48000192 = "opus_48000_192"
+    }
+}
+
+extension ElevenLabsContracts4.V1.Music.Stream.Request.Create.GenerationMode {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "track": .track
+            case "loop": .loop
+            case "ambience": .ambience
+            case "video_to_music": .videoToMusic
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .track: "track"
+        case .loop: "loop"
+        case .ambience: "ambience"
+        case .videoToMusic: "video_to_music"
+        case .other(let value): value
+        }
+    }
+}
+
+extension ElevenLabsContracts4.V1.Music.Stream.Request.Create.CompositionPlan {
+    public static var coder: ElevenLabs.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && ElevenLabs.has(json, ["positive_global_styles", "negative_global_styles", "sections"]) { return .musicPrompt(try ElevenLabs.MusicPrompt.coder.parse(json: json)) }
+                if json.isObject && ElevenLabs.has(json, ["chunks"]) { return .compositionPlan(try ElevenLabs.CompositionPlan.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .musicPrompt(let value): try ElevenLabs.MusicPrompt.coder.json(value)
+                case .compositionPlan(let value): try ElevenLabs.CompositionPlan.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension ElevenLabsContracts4.V1.Music.Stream.Request.Create.ModelId {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "music_v1": .musicV1
+            case "music_v2": .musicV2
+            case "music_v2_5": .musicV25
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .musicV1: "music_v1"
+        case .musicV2: "music_v2"
+        case .musicV25: "music_v2_5"
+        case .other(let value): value
+        }
+    }
+}
+
+extension ElevenLabsContracts4.V1.Music.Stream.Request.Create {
+    public enum GenerationMode: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case track
+        case loop
+        case ambience
+        case videoToMusic
+        case other(String)
+    }
+}
+
+extension ElevenLabsContracts4.V1.Music.Stream.Request.Create {
+    public enum CompositionPlan: Hashable, Sendable, JSON.Coded {
+        indirect case musicPrompt(ElevenLabs.MusicPrompt)
+        indirect case compositionPlan(ElevenLabs.CompositionPlan)
+        case other(JSON)
+    }
+}
+
+extension ElevenLabsContracts4.V1.Music.Stream.Request.Create {
+    public enum ModelId: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case musicV1
+        case musicV2
+        case musicV25
+        case other(String)
+    }
+}
+
+extension ElevenLabsContracts4.V1.Music.Stream.Reply.CreateHeaders {
+    public static var names: [String] { ["song-id"] }
+    public static var lists: [String] { [] }
+    public static var prefixes: [String] { [] }
+
+    public init(values: Values, prefixed: [String: [String: String]]) {
+        self.init(songId: values.songId)
+    }
+
+    public var values: Values { .init(songId: songId) }
+
+    public var prefixed: [String: [String: String]] { [:] }
+}
+
+extension ElevenLabsContracts4.V1.Music.Stream.Reply.CreateHeaders {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Values: Hashable, Sendable, Form.Coded {
+        @Named("song-id")
+        public var songId: String?
+
+        public init(songId: String? = nil) {
+            self.songId = songId
+        }
+    }
+}

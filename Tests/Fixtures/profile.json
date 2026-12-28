@@ -1,0 +1,656 @@
+{
+  "namespace": "ElevenLabs",
+  "module": "ElevenLabs",
+  "omitted": [
+    "xi-api-key"
+  ],
+  "operations": {
+    "POST /v1/text-to-speech/{voice_id}": "convert",
+    "POST /v1/voice-changer/{voice_id}": "convert",
+    "POST /v1/single-use-token/{token_type}": "create",
+    "POST /v1/dubbing/resource/{dubbing_id}/render/{language}": "create",
+    "POST /v1/voices/add/{public_user_id}/{voice_id}": "share",
+    "POST /v1/voices/collections/{collection_id}/voice/{voice_id}": "add"
+  },
+  "steps": {
+    "/v1/audio-native/{project_id}": "audioNative",
+    "/v1/dubbing/resource/{dubbing_id}": "resource"
+  },
+  "streams": {
+    "POST /v1/audio-isolation/stream": {
+      "kind": "bytes"
+    },
+    "POST /v1/text-to-speech/{voice_id}/stream": {
+      "kind": "bytes"
+    },
+    "POST /v1/text-to-dialogue/stream": {
+      "kind": "bytes"
+    },
+    "POST /v1/voice-changer/{voice_id}/stream": {
+      "kind": "bytes"
+    },
+    "GET /v1/text-to-voice/{generated_voice_id}/stream": {
+      "kind": "bytes"
+    },
+    "POST /v1/studio/projects/{project_id}/snapshots/{project_snapshot_id}/stream": {
+      "kind": "bytes"
+    },
+    "POST /v1/studio/projects/{project_id}/chapters/{chapter_id}/snapshots/{chapter_snapshot_id}/stream": {
+      "kind": "bytes"
+    },
+    "POST /v1/music/stream": {
+      "kind": "bytes"
+    }
+  },
+  "corrections": {
+    "paths": {
+      "/v1/text-to-speech/{voice_id}/stream/with-timestamps": {
+        "post": {
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": null,
+                "application/x-ndjson": {
+                  "schema": {
+                    "$ref": "#/components/schemas/StreamingAudioChunkWithTimestampsResponseModel"
+                  }
+                }
+              }
+            }
+          },
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": null
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/text-to-dialogue/stream/with-timestamps": {
+        "post": {
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": null,
+                "application/x-ndjson": {
+                  "schema": {
+                    "$ref": "#/components/schemas/StreamingAudioChunkWithTimestampsAndVoiceSegmentsResponseModel"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/convai/conversations/{conversation_id}/messages/stream": {
+        "post": {
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": null,
+                "text/event-stream": {
+                  "schema": {
+                    "$ref": "#/components/schemas/StreamEnvelope"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/convai/conversations/{conversation_id}/turns/{turn_id}/events": {
+        "get": {
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": null,
+                "text/event-stream": {
+                  "schema": {
+                    "$ref": "#/components/schemas/StreamEnvelope"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/music/detailed/stream": {
+        "post": {
+          "responses": {
+            "200": {
+              "content": {
+                "text/event-stream": {
+                  "schema": {
+                    "$ref": "#/components/schemas/MusicStreamEvent"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/music/detailed": {
+        "post": {
+          "responses": {
+            "200": {
+              "content": {
+                "multipart/mixed": null,
+                "application/octet-stream": {
+                  "schema": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/text-to-speech/{voice_id}": {
+        "post": {
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": null
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/text-to-speech/{voice_id}/with-timestamps": {
+        "post": {
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": null
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/text-to-speech/{voice_id}/stream": {
+        "post": {
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": null
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/text-to-dialogue": {
+        "post": {
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": null
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/text-to-dialogue/stream": {
+        "post": {
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": null
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/history": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/audio-isolation/history": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/dubbing/project/{project_id}/language": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/dubbing/project": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/dubbing": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/pronunciation-dictionaries": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/workspace/audit-logs": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/convai/agents/{agent_id}/topics": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/convai/agents/{agent_id}/merge-proposals": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/convai/agents": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/convai/agent-testing": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/convai/test-invocations": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/convai/conversations/{conversation_id}/sip-messages": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/convai/conversations/messages/text-search": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/convai/conversations/messages/smart-search": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/convai/conversations": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/convai/users": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/convai/tags": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/convai/phone-numbers/{phone_number_id}/sip-messages": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/convai/v2/phone-numbers": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/convai/knowledge-base/crawl": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/convai/knowledge-base/search": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/convai/knowledge-base/{documentation_id}/chunks": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/convai/knowledge-base": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/convai/tools/{tool_id}/executions": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/convai/tools": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/convai/analysis-items/{analysis_item_id}/versions": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/convai/analysis-items": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/convai/secrets": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/convai/batch-calling/workspace": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/convai/outbound-campaigns/campaigns/{campaign_id}/leads": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/convai/outbound-campaigns/campaigns/{campaign_id}/calls": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/convai/outbound-campaigns/campaigns": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/convai/outbound-campaigns/attention": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/convai/environment-variables": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/convai/realtime/conversation-groups": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/speech-engine": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/support/requesters": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/support/tags": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/support/sla-policies": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/support/tickets": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/music/finetunes": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/flows/video": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/flows/image": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/flows/text-to-speech": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/flows/templates/{template_id}/runs": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/flows/templates": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/assets": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/reception/customer-facing-agents/{agent_id}/conversations": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/reception/reseller/workspaces/usage": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/reception/reseller/workspaces/billing-periods": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/reception/reseller/workspaces": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/reception/reseller/billing/invoices": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/reception/reseller/bulk-operations": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/reception/conversations": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/convai/agents/{agent_id}/branches": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/convai/agents/{agent_id}/branches/{branch_id}/procedures": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/convai/agents/{agent_id}/deployments": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/convai/agents/{agent_id}/issues": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/convai/agents/{agent_id}/triage-tickets": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/convai/environments": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/convai/issues": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/convai/llm/list": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/convai/mcp-servers": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/convai/mcp-servers/{mcp_server_id}/tools": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/convai/triage-tickets": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/convai/whatsapp-accounts": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/productions/orders": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/productions/orders/languages/{order_item_kind}": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/productions/orders/{order_id}/deliverables": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/reception/reseller/billing/upcoming": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/service-accounts": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/service-accounts/{service_account_user_id}/api-keys": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/studio/projects": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/studio/projects/{project_id}/chapters": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/studio/projects/{project_id}/chapters/{chapter_id}/snapshots": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/studio/projects/{project_id}/snapshots": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/voices": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/voices/collections": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/workspace/auth-connections": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/workspace/groups": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v1/workspace/webhooks": {
+        "get": {
+          "x-lists": true
+        }
+      }
+    },
+    "components": {
+      "schemas": {
+        "MusicStreamEvent": {
+          "type": "object",
+          "additionalProperties": {}
+        },
+        "SpeechHistoryItemResponseModel": {
+          "properties": {
+            "state": {}
+          }
+        },
+        "DynamicVariablesConfig-Input": {
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/DynamicVariablesConfig"
+            }
+          ]
+        },
+        "DynamicVariablesConfig-Output": {
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/DynamicVariablesConfig"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
