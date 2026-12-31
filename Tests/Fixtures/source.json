@@ -1,0 +1,11 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/elevenlabs/cli/main/cli/elevenlabs/openapi0.json",
+    "file": "Tests/Fixtures/openapi.json"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/elevenlabs/cli/main/LICENSE",
+    "file": "Tests/Fixtures/LICENSE",
+    "unchanged": true
+  }
+]

@@ -7296,6 +7296,6 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 
 ## Notice
 
-`Tests/Fixtures/openapi.json` is [ElevenLabs' description of its API](https://github.com/elevenlabs/cli/blob/ccbc3ddf0b2face5d736d78b61de143a57a9c15a/cli/elevenlabs/openapi0.json), copied unchanged; it keeps its own [MIT licence](Tests/Fixtures/LICENSE), and our AGPL and commercial licence cover only what we add. The generated code under `Sources` is made from it, and `Tests/Fixtures/NOTICE.md` lists where it differs. This package is independent of ElevenLabs, which neither makes nor endorses it.
+`Tests/Fixtures/openapi.json` is [ElevenLabs' description of its API](https://github.com/elevenlabs/cli/blob/main/cli/elevenlabs/openapi0.json), copied unchanged; it keeps its own [MIT licence](Tests/Fixtures/LICENSE), and our AGPL and commercial licence cover only what we add. The generated code under `Sources` is made from it, and `Tests/Fixtures/NOTICE.md` lists where it differs. This package is independent of ElevenLabs, which neither makes nor endorses it.
 
 `swift run --traits Generator "ElevenLabs Generator" generate --description Tests/Fixtures/openapi.json` writes the code again, and `coverage` in the place of `generate` lists what is missing.

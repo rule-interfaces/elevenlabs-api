@@ -1,13 +1,13 @@
 # Notice
 
-`openapi.json` in this folder is ElevenLabs' description of the ElevenLabs API, copied from
-https://github.com/elevenlabs/cli at commit `ccbc3ddf0b2face5d736d78b61de143a57a9c15a`, where it is
-`cli/elevenlabs/openapi0.json`. It was copied on 28 December 2026; it was then still the newest version there.
+`openapi.json` in this folder is ElevenLabs' description of the ElevenLabs API, copied unchanged from
+https://github.com/elevenlabs/cli, where its path on `main` is `cli/elevenlabs/openapi0.json`. The weekly update (`.github/workflows/update.yml`) copies it again,
+from the address in `source.json`, so the history of the file says when each copy was made.
 
-Copyright ElevenLabs. It is licensed under the MIT licence, the text of which is in `LICENSE`, unchanged from that
-commit.
+Copyright ElevenLabs. It is licensed under the MIT licence, the text of which is in `LICENSE`, unchanged from `LICENSE` there; the update stops
+when that text changes.
 
-The file was not changed: it is byte-identical to the one at that commit.
+The file was not changed by us.
 
 ## What was changed for the generated code
 
