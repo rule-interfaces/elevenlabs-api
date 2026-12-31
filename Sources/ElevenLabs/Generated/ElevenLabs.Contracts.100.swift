@@ -1,26 +1,31 @@
 public import ElevenLabs_Calls_1
 import ElevenLabs_Contracts_4
-public import ElevenLabs_Types
 public import ElevenLabs_Types_2
 public import ElevenLabs_Types_4
-public import ElevenLabs_Types_5
 
 extension ElevenLabs.Path.V1.Support {
-    public struct SlaPolicies: Sendable {
+    public struct Policy: Sendable {
         package let contract: ElevenLabsContracts.API
+        package let policyId: String
     }
 }
 
 extension ElevenLabs.Path.V1.Support {
-    public var slaPolicies: ElevenLabs.Path.V1.Support.SlaPolicies { .init(contract: contract) }
+    public func policy(_ policyId: String) -> ElevenLabs.Path.V1.Support.Policy { .init(contract: contract, policyId: policyId) }
 }
 
-extension ElevenLabs.Path.V1.Support.SlaPolicies {
-    public func list(includeArchived: Bool? = nil, pageSize: Int64? = nil, cursor: String? = nil) async throws(ElevenLabs.Failure) -> ElevenLabs.PaginatedResultTicketSLAPolicyResponse {
-        try await self.contract.v1.support.slaPolicies.list(ElevenLabsContracts4.V1.Support.SlaPolicies.Request.ListQuery(includeArchived: includeArchived, pageSize: pageSize, cursor: cursor))
-    }
+extension ElevenLabs.Path.V1.Support.Policy {
+    public func get() async throws(ElevenLabs.Failure) -> ElevenLabs.TicketSLAPolicyResponse { try await self.contract.v1.support.slaPolicies.get(policyId: self.policyId) }
 
-    public func create(name: String, targets: [ElevenLabs.TicketSLAPolicyTargetInput], description: String? = nil) async throws(ElevenLabs.Failure) -> ElevenLabs.TicketSLAPolicyResponse {
-        try await self.contract.v1.support.slaPolicies.create(ElevenLabsContracts4.V1.Support.SlaPolicies.Request.Create(name: name, targets: targets, description: description))
+    public func update(
+        name: String? = nil,
+        description: String? = nil,
+        targets: [ElevenLabs.TicketSLAPolicyTargetInput]? = nil,
+        archived: Bool? = nil
+    ) async throws(ElevenLabs.Failure) -> ElevenLabs.TicketSLAPolicyResponse {
+        try await self.contract.v1.support.slaPolicies.update(
+            policyId: self.policyId,
+            ElevenLabsContracts4.V1.Support.SlaPolicies.Request.Update(name: name, description: description, targets: targets, archived: archived)
+        )
     }
 }

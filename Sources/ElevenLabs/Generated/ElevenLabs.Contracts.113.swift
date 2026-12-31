@@ -1,46 +1,32 @@
+public import Coder
 public import ElevenLabs_Calls_1
 public import ElevenLabs_Contracts_4
-public import ElevenLabs_Types
 public import ElevenLabs_Types_1
 public import ElevenLabs_Types_3
-public import HTTP
-public import HTTP_Router
-public import HTTP_Router_Multipart
+public import IETF_RFC_3339
 
-extension ElevenLabs.Path.V1.Music {
-    public struct Finetunes: Sendable {
+extension ElevenLabs.Path.V1.Productions {
+    public struct Orders: Sendable {
         package let contract: ElevenLabsContracts.API
     }
 }
 
-extension ElevenLabs.Path.V1.Music {
-    public var finetunes: ElevenLabs.Path.V1.Music.Finetunes { .init(contract: contract) }
+extension ElevenLabs.Path.V1.Productions {
+    public var orders: ElevenLabs.Path.V1.Productions.Orders { .init(contract: contract) }
 }
 
-extension ElevenLabs.Path.V1.Music.Finetunes {
+extension ElevenLabs.Path.V1.Productions.Orders {
     public func list(
-        cursor: String? = nil,
         pageSize: Int64? = nil,
-        visibility: ElevenLabsContracts4.V1.Music.Finetunes.Request.ListQuery.Visibility? = nil,
-        createdBy: ElevenLabsContracts4.V1.Music.Finetunes.Request.ListQuery.CreatedBy? = nil,
-        sort: ElevenLabsContracts4.V1.Music.Finetunes.Request.ListQuery.Sort? = nil,
-        sortDirection: ElevenLabsContracts4.V1.Music.Finetunes.Request.ListQuery.SortDirection? = nil
-    ) async throws(ElevenLabs.Failure) -> ElevenLabs.MusicFinetunePageResponseModel {
-        try await self.contract.v1.music.finetunes.list(
-            ElevenLabsContracts4.V1.Music.Finetunes.Request.ListQuery(cursor: cursor, pageSize: pageSize, visibility: visibility, createdBy: createdBy, sort: sort, sortDirection: sortDirection)
+        offset: Int64? = nil,
+        status: [ElevenLabsContracts4.V1.Productions.Orders.Request.ListQuery.Status]? = nil,
+        startDate: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        endDate: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
+    ) async throws(ElevenLabs.Failure) -> ElevenLabs.ListOrdersResponse {
+        try await self.contract.v1.productions.orders.list(
+            ElevenLabsContracts4.V1.Productions.Orders.Request.ListQuery(pageSize: pageSize, offset: offset, status: status, startDate: startDate, endDate: endDate)
         )
     }
 
-    public func create(
-        name: String,
-        primaryGenre: String,
-        filesValue: [HTTP.Body.Multipart.File] = [],
-        tags: [String]? = nil,
-        visibility: ElevenLabsContracts4.V1.Music.Finetunes.Request.Create.Values.Visibility? = nil,
-        modelId: ElevenLabsContracts4.V1.Music.Finetunes.Request.Create.Values.ModelId? = nil
-    ) async throws(ElevenLabs.Failure) -> ElevenLabs.MusicFinetuneResponseModel {
-        try await self.contract.v1.music.finetunes.create(
-            ElevenLabsContracts4.V1.Music.Finetunes.Request.Create(name: name, primaryGenre: primaryGenre, filesValue: filesValue, tags: tags, visibility: visibility, modelId: modelId)
-        )
-    }
+    public func create(_ request: ElevenLabs.CreateOrderRequest) async throws(ElevenLabs.Failure) -> ElevenLabs.CreateOrderResponse { try await self.contract.v1.productions.orders.create(request) }
 }

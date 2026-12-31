@@ -1,41 +1,24 @@
 public import ElevenLabs_Calls_1
-public import ElevenLabs_Contracts_5
-public import ElevenLabs_Types
+import ElevenLabs_Contracts_5
 public import ElevenLabs_Types_3
-public import ElevenLabs_Types_5
 
-extension ElevenLabs.Path.V1.Reception {
-    public struct Service: Sendable {
+extension ElevenLabs.Path.V1.Reception.Product {
+    public struct Stock: Sendable {
         package let contract: ElevenLabsContracts.API
-        package let serviceId: String
+        package let productId: String
     }
 }
 
-extension ElevenLabs.Path.V1.Reception {
-    public func service(_ serviceId: String) -> ElevenLabs.Path.V1.Reception.Service { .init(contract: contract, serviceId: serviceId) }
+extension ElevenLabs.Path.V1.Reception.Product {
+    public var stock: ElevenLabs.Path.V1.Reception.Product.Stock { .init(contract: contract, productId: productId) }
 }
 
-extension ElevenLabs.Path.V1.Reception.Service {
-    public func get(xiWorkspaceId: String) async throws(ElevenLabs.Failure) -> ElevenLabs.ReceptionService {
-        try await self.contract.v1.reception.services.get(serviceId: self.serviceId, ElevenLabsContracts5.V1.Reception.Services.Request.GetHeaders(xiWorkspaceId: xiWorkspaceId))
-    }
-
-    public func replace(
-        _ headers: ElevenLabsContracts5.V1.Reception.Services.Request.ReplaceHeaders,
-        _ request: ElevenLabsContracts5.V1.Reception.Services.Request.Replace
-    ) async throws(ElevenLabs.Failure) -> ElevenLabs.ReceptionServiceUpdateResponse {
-        try await self.contract.v1.reception.services.replace(serviceId: self.serviceId, headers, request)
-    }
-
-    public func delete(xiWorkspaceId: String) async throws(ElevenLabs.Failure) -> [String: String] {
-        try await self.contract.v1.reception.services.delete(serviceId: self.serviceId, ElevenLabsContracts5.V1.Reception.Services.Request.DeleteHeaders(xiWorkspaceId: xiWorkspaceId))
-    }
-
-    public func confirmUpdate(
-        _ query: ElevenLabsContracts5.V1.Reception.Services.Request.ConfirmUpdateQuery,
-        _ headers: ElevenLabsContracts5.V1.Reception.Services.Request.ConfirmUpdateHeaders,
-        _ request: ElevenLabsContracts5.V1.Reception.Services.Request.ConfirmUpdate
-    ) async throws(ElevenLabs.Failure) -> ElevenLabs.ReceptionServiceUpdateResponse {
-        try await self.contract.v1.reception.services.confirmUpdate(serviceId: self.serviceId, query, headers, request)
+extension ElevenLabs.Path.V1.Reception.Product.Stock {
+    public func update(locationId: String, onHand: Int64, expectedOnHand: Int64, xiWorkspaceId: String) async throws(ElevenLabs.Failure) -> ElevenLabs.ReceptionProduct {
+        try await self.contract.v1.reception.products.stock.update(
+            productId: self.productId,
+            ElevenLabsContracts5.V1.Reception.Products.Stock.Request.UpdateHeaders(xiWorkspaceId: xiWorkspaceId),
+            ElevenLabsContracts5.V1.Reception.Products.Stock.Request.Update(locationId: locationId, onHand: onHand, expectedOnHand: expectedOnHand)
+        )
     }
 }

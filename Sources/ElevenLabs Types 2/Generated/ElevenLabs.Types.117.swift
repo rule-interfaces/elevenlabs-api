@@ -16,7 +16,7 @@ extension ElevenLabs {
 }
 
 extension ElevenLabs {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct TurnCommentResponseModel: Hashable, Sendable, JSON.Coded {
         public var turnIndex: Int64
         public var comment: String

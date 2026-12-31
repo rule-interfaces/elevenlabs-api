@@ -1,22 +1,20 @@
+public import Byte
 public import ElevenLabs_Calls_1
 import ElevenLabs_Contracts_3
-public import ElevenLabs_Types
-public import ElevenLabs_Types_1
-public import ElevenLabs_Types_5
+public import HTTP
+public import HTTP_Router_Interface
 
-extension ElevenLabs.Path.V1 {
-    public struct HistoryItem: Sendable {
+extension ElevenLabs.Path.V1.GeneratedVoice {
+    public struct Stream: Sendable {
         package let contract: ElevenLabsContracts.API
-        package let historyItemId: String
+        package let generatedVoiceId: String
     }
 }
 
-extension ElevenLabs.Path.V1 {
-    public func historyItem(_ historyItemId: String) -> ElevenLabs.Path.V1.HistoryItem { .init(contract: contract, historyItemId: historyItemId) }
+extension ElevenLabs.Path.V1.GeneratedVoice {
+    public var stream: ElevenLabs.Path.V1.GeneratedVoice.Stream { .init(contract: contract, generatedVoiceId: generatedVoiceId) }
 }
 
-extension ElevenLabs.Path.V1.HistoryItem {
-    public func get() async throws(ElevenLabs.Failure) -> ElevenLabs.SpeechHistoryItemResponseModel { try await self.contract.v1.history.get(historyItemId: self.historyItemId) }
-
-    public func delete() async throws(ElevenLabs.Failure) -> ElevenLabs.DeleteHistoryItemResponse { try await self.contract.v1.history.delete(historyItemId: self.historyItemId) }
+extension ElevenLabs.Path.V1.GeneratedVoice.Stream {
+    public func get() async throws(ElevenLabs.Failure) -> HTTP.Stream<[Byte], ElevenLabs.Failure> { try await self.contract.v1.textToVoice.stream.get(generatedVoiceId: self.generatedVoiceId) }
 }

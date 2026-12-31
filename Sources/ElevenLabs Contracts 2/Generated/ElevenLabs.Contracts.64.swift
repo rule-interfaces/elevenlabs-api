@@ -115,9 +115,9 @@ extension ElevenLabsContracts2.V1.Convai.EnvironmentVariables.Request {
 extension ElevenLabsContracts2.V1.Convai.EnvironmentVariables.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Update: Hashable, Sendable, JSON.Coded {
-        public var values: [String: ElevenLabsContracts2.V1.Convai.EnvironmentVariables.Request.Update.Values]
+        public var values: [String: ElevenLabsContracts2.V1.Convai.EnvironmentVariables.Request.Update.Values?]
 
-        public init(values: [String: ElevenLabsContracts2.V1.Convai.EnvironmentVariables.Request.Update.Values]) {
+        public init(values: [String: ElevenLabsContracts2.V1.Convai.EnvironmentVariables.Request.Update.Values?]) {
             self.values = values
         }
     }

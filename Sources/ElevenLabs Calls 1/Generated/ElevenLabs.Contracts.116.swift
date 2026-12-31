@@ -1,5 +1,4 @@
 public import ElevenLabs_Contracts_4
-public import ElevenLabs_Types
 public import ElevenLabs_Types_1
 
 extension ElevenLabs.Path.V1.Workspace.Invites {

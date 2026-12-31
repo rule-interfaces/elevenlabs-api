@@ -1,26 +1,24 @@
 public import ElevenLabs_Calls_1
-import ElevenLabs_Contracts_3
-public import ElevenLabs_Types
-public import ElevenLabs_Types_5
+public import ElevenLabs_Contracts_4
+public import HTTP
+public import HTTP_Router_Reply
 
-extension ElevenLabs.Path.V1.DubbingStep.Transcripts.Item {
-    public struct FormatType: Sendable {
+extension ElevenLabs.Path.V1.Version {
+    public struct Download: Sendable {
         package let contract: ElevenLabsContracts.API
-        package let dubbingId: String
-        package let languageCode: String
-        package let formatType: String
+        package let dictionaryId: String
+        package let versionId: String
     }
 }
 
-extension ElevenLabs.Path.V1.DubbingStep.Transcripts.Item {
-    public func formatType(_ formatType: String) -> ElevenLabs.Path.V1.DubbingStep.Transcripts.Item.FormatType {
-        .init(contract: contract, dubbingId: dubbingId, languageCode: languageCode, formatType: formatType)
-    }
+extension ElevenLabs.Path.V1.Version {
+    public var download: ElevenLabs.Path.V1.Version.Download { .init(contract: contract, dictionaryId: dictionaryId, versionId: versionId) }
 }
 
-extension ElevenLabs.Path.V1.DubbingStep.Transcripts.Item.FormatType {
-    @available(*, deprecated, message: "The description marks this call as deprecated.")
-    public func get() async throws(ElevenLabs.Failure) -> ElevenLabs.DubbingTranscriptsResponseModel {
-        try await self.contract.v1.dubbing.transcripts.format.get(dubbingId: self.dubbingId, languageCode: self.languageCode, formatType: self.formatType)
+extension ElevenLabs.Path.V1.Version.Download {
+    public func get() async throws(ElevenLabs.Failure) -> String { try await self.contract.v1.pronunciationDictionaries.download.get(dictionaryId: self.dictionaryId, versionId: self.versionId).body }
+
+    public func getReply() async throws(ElevenLabs.Failure) -> HTTP.Reply.Message<ElevenLabsContracts4.V1.PronunciationDictionaries.Download.Reply.GetHeaders, String> {
+        try await self.contract.v1.pronunciationDictionaries.download.get(dictionaryId: self.dictionaryId, versionId: self.versionId)
     }
 }

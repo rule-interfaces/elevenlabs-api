@@ -1,30 +1,27 @@
 public import ElevenLabs_Calls_1
-public import ElevenLabs_Contracts_5
-public import ElevenLabs_Types
+import ElevenLabs_Contracts_5
+public import ElevenLabs_Types_2
 public import ElevenLabs_Types_3
 
 extension ElevenLabs.Path.V1.Reception {
-    public struct Products: Sendable {
+    public struct PronunciationRules: Sendable {
         package let contract: ElevenLabsContracts.API
     }
 }
 
 extension ElevenLabs.Path.V1.Reception {
-    public var products: ElevenLabs.Path.V1.Reception.Products { .init(contract: contract) }
+    public var pronunciationRules: ElevenLabs.Path.V1.Reception.PronunciationRules { .init(contract: contract) }
 }
 
-extension ElevenLabs.Path.V1.Reception.Products {
-    public func list(
-        _ query: ElevenLabsContracts5.V1.Reception.Products.Request.ListQuery,
-        _ headers: ElevenLabsContracts5.V1.Reception.Products.Request.ListHeaders
-    ) async throws(ElevenLabs.Failure) -> [ElevenLabs.ReceptionProduct] {
-        try await self.contract.v1.reception.products.list(query, headers)
+extension ElevenLabs.Path.V1.Reception.PronunciationRules {
+    public func get(xiWorkspaceId: String) async throws(ElevenLabs.Failure) -> ElevenLabs.ReceptionPronunciationRulesResponse {
+        try await self.contract.v1.reception.pronunciationRules.get(ElevenLabsContracts5.V1.Reception.PronunciationRules.Request.GetHeaders(xiWorkspaceId: xiWorkspaceId))
     }
 
-    public func create(
-        _ headers: ElevenLabsContracts5.V1.Reception.Products.Request.CreateHeaders,
-        _ request: ElevenLabsContracts5.V1.Reception.Products.Request.Create
-    ) async throws(ElevenLabs.Failure) -> ElevenLabs.ReceptionProduct {
-        try await self.contract.v1.reception.products.create(headers, request)
+    public func replace(rules: [ElevenLabs.ReceptionPronunciationRule], xiWorkspaceId: String) async throws(ElevenLabs.Failure) -> ElevenLabs.ReceptionPronunciationRulesResponse {
+        try await self.contract.v1.reception.pronunciationRules.replace(
+            ElevenLabsContracts5.V1.Reception.PronunciationRules.Request.ReplaceHeaders(xiWorkspaceId: xiWorkspaceId),
+            ElevenLabsContracts5.V1.Reception.PronunciationRules.Request.Replace(rules: rules)
+        )
     }
 }

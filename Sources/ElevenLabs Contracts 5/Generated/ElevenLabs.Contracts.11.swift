@@ -46,7 +46,7 @@ extension ElevenLabsContracts5.V1.Reception.Products.Stock {
 }
 
 extension ElevenLabsContracts5.V1.Reception.Products.Stock.Request {
-    public struct UpdateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UpdateHeaders: Hashable, HTTP.Header.Record {
         public var xiWorkspaceId: String
 
         public init(xiWorkspaceId: String) {

@@ -1,6 +1,7 @@
-public import ElevenLabs_Contracts_1
+import ElevenLabs_Contracts_1
 import ElevenLabs_Contracts_6
 public import ElevenLabs_Types
+public import ElevenLabs_Types_1
 public import JSON
 
 extension ElevenLabs.Path.V1.Convai.Agents.Item {
@@ -17,9 +18,24 @@ extension ElevenLabs.Path.V1.Convai.Agents.Item {
 
 extension ElevenLabs.Path.V1.Convai.Agents.Item.SourceBranch {
     public func merge(
-        _ query: ElevenLabsContracts1.V1.Convai.Agents.Branches.Request.MergeQuery,
-        _ request: ElevenLabsContracts1.V1.Convai.Agents.Branches.Request.Merge
+        targetBranchId: String,
+        archiveSourceBranch: Bool? = nil,
+        force: Bool? = nil,
+        conflictResolutions: [ElevenLabs.ConflictResolution]? = nil,
+        sourceTipId: String? = nil,
+        targetTipId: String? = nil
     ) async throws(ElevenLabs.Failure) -> JSON {
-        try await self.contract.v1.convai.agents.branches.merge(agentId: self.agentId, sourceBranchId: self.sourceBranchId, query, request)
+        try await self.contract.v1.convai.agents.branches.merge(
+            agentId: self.agentId,
+            sourceBranchId: self.sourceBranchId,
+            ElevenLabsContracts1.V1.Convai.Agents.Branches.Request.MergeQuery(targetBranchId: targetBranchId),
+            ElevenLabsContracts1.V1.Convai.Agents.Branches.Request.Merge(
+                archiveSourceBranch: archiveSourceBranch,
+                force: force,
+                conflictResolutions: conflictResolutions,
+                sourceTipId: sourceTipId,
+                targetTipId: targetTipId
+            )
+        )
     }
 }

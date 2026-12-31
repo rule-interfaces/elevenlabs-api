@@ -3,7 +3,7 @@ public import JSON
 public import JSON_Macros
 
 extension ElevenLabs {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct TicketSLAPolicyTargetOutput: Hashable, Sendable, JSON.Coded {
         public var metric: ElevenLabs.TicketSLAPolicyTargetOutput.Metric
         public var durationSecs: Int64

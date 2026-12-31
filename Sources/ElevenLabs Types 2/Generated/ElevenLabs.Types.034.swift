@@ -4,7 +4,7 @@ public import JSON
 public import JSON_Macros
 
 extension ElevenLabs {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct TwilioOutboundCallResponse: Hashable, Sendable, JSON.Coded {
         public var success: Bool
         public var message: String
@@ -22,7 +22,7 @@ extension ElevenLabs {
 }
 
 extension ElevenLabs {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct WhatsAppOutboundCallResponse: Hashable, Sendable, JSON.Coded {
         public var success: Bool
         public var message: String

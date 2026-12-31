@@ -82,7 +82,7 @@ extension ElevenLabsContracts4.V1.Music.StemSeparation {
 }
 
 extension ElevenLabsContracts4.V1.Music.StemSeparation.Reply {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var contentDisposition: String?
 
         public init(contentDisposition: String? = nil) {

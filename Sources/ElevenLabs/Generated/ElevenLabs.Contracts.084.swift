@@ -1,21 +1,25 @@
 public import ElevenLabs_Calls_1
-import ElevenLabs_Contracts_2
+public import ElevenLabs_Contracts_2
 import ElevenLabs_Contracts_6
-public import ElevenLabs_Types
+public import ElevenLabs_Types_6
 
-extension ElevenLabs.Path.V1.Convai.Batch {
-    public struct Export: Sendable {
+extension ElevenLabs.Path.V1.Convai.McpServer {
+    public struct ApprovalPolicy: Sendable {
         package let contract: ElevenLabsContracts.API
-        package let batchId: String
+        package let mcpServerId: String
     }
 }
 
-extension ElevenLabs.Path.V1.Convai.Batch {
-    public var export: ElevenLabs.Path.V1.Convai.Batch.Export { .init(contract: contract, batchId: batchId) }
+extension ElevenLabs.Path.V1.Convai.McpServer {
+    public var approvalPolicy: ElevenLabs.Path.V1.Convai.McpServer.ApprovalPolicy { .init(contract: contract, mcpServerId: mcpServerId) }
 }
 
-extension ElevenLabs.Path.V1.Convai.Batch.Export {
-    public func get(limit: Int64? = nil) async throws(ElevenLabs.Failure) -> String {
-        try await self.contract.v1.convai.batchCalling.export.get(batchId: self.batchId, ElevenLabsContracts2.V1.Convai.BatchCalling.Export.Request.GetQuery(limit: limit))
+extension ElevenLabs.Path.V1.Convai.McpServer.ApprovalPolicy {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
+    public func update(approvalPolicy: ElevenLabsContracts2.V1.Convai.McpServers.ApprovalPolicy.Request.Update.ApprovalPolicy) async throws(ElevenLabs.Failure) -> ElevenLabs.MCPServerResponseModel {
+        try await self.contract.v1.convai.mcpServers.approvalPolicy.update(
+            mcpServerId: self.mcpServerId,
+            ElevenLabsContracts2.V1.Convai.McpServers.ApprovalPolicy.Request.Update(approvalPolicy: approvalPolicy)
+        )
     }
 }

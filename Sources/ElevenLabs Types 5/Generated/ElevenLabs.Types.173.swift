@@ -4,7 +4,7 @@ public import JSON
 public import JSON_Macros
 
 extension ElevenLabs {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct WorkflowExpressionConditionModelOutput: Hashable, Sendable, JSON.Coded {
         public let type: ElevenLabs.WorkflowExpressionConditionModelOutput.TypeValue
         public var expression: ElevenLabs.ASTNodeOutput

@@ -1,26 +1,24 @@
 public import ElevenLabs_Calls_1
-public import ElevenLabs_Contracts_1
+import ElevenLabs_Contracts_1
 import ElevenLabs_Contracts_6
-public import ElevenLabs_Types
-public import JSON
+public import ElevenLabs_Types_3
 
-extension ElevenLabs.Path.V1.Convai {
-    public struct Test: Sendable {
+extension ElevenLabs.Path.V1.Convai.ConversationStep {
+    public struct Summary: Sendable {
         package let contract: ElevenLabsContracts.API
-        package let testId: String
+        package let conversationId: String
     }
 }
 
-extension ElevenLabs.Path.V1.Convai {
-    public func test(_ testId: String) -> ElevenLabs.Path.V1.Convai.Test { .init(contract: contract, testId: testId) }
+extension ElevenLabs.Path.V1.Convai.ConversationStep {
+    public var summary: ElevenLabs.Path.V1.Convai.ConversationStep.Summary { .init(contract: contract, conversationId: conversationId) }
 }
 
-extension ElevenLabs.Path.V1.Convai.Test {
-    public func get() async throws(ElevenLabs.Failure) -> ElevenLabsContracts1.V1.Convai.AgentTesting.Reply.Get { try await self.contract.v1.convai.agentTesting.get(testId: self.testId) }
-
-    public func replace(_ request: ElevenLabsContracts1.V1.Convai.AgentTesting.Request.ReplaceBody) async throws(ElevenLabs.Failure) -> ElevenLabsContracts1.V1.Convai.AgentTesting.Reply.Replace {
-        try await self.contract.v1.convai.agentTesting.replace(testId: self.testId, request)
+extension ElevenLabs.Path.V1.Convai.ConversationStep.Summary {
+    public func get(maxMessages: Int64? = nil) async throws(ElevenLabs.Failure) -> ElevenLabs.GetConversationSummaryResponseModel {
+        try await self.contract.v1.convai.conversations.summary.get(
+            conversationId: self.conversationId,
+            ElevenLabsContracts1.V1.Convai.Conversations.Summary.Request.GetQuery(maxMessages: maxMessages)
+        )
     }
-
-    public func delete() async throws(ElevenLabs.Failure) -> JSON { try await self.contract.v1.convai.agentTesting.delete(testId: self.testId) }
 }

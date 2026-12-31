@@ -3,7 +3,7 @@ public import JSON
 public import JSON_Macros
 
 extension ElevenLabs {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct ClosedOutcome: Hashable, Sendable, JSON.Coded {
         @Absent(ElevenLabs.ClosedOutcome.Status.closed)
         public let status: ElevenLabs.ClosedOutcome.Status

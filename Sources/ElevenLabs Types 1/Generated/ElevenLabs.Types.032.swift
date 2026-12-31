@@ -13,7 +13,7 @@ extension ElevenLabs {
 }
 
 extension ElevenLabs {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct AssignableUserResponseModel: Hashable, Sendable, JSON.Coded {
         public var userId: String
         public var email: String

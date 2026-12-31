@@ -44,7 +44,7 @@ extension ElevenLabsContracts3.V1.Studio.Podcasts {
 }
 
 extension ElevenLabsContracts3.V1.Studio.Podcasts.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var safetyIdentifier: String?
 
         public init(safetyIdentifier: String? = nil) {

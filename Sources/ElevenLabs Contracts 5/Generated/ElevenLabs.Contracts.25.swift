@@ -46,7 +46,7 @@ extension ElevenLabsContracts5.V1.Reception.KnowledgeSources.Urls {
 }
 
 extension ElevenLabsContracts5.V1.Reception.KnowledgeSources.Urls.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var xiWorkspaceId: String
 
         public init(xiWorkspaceId: String) {

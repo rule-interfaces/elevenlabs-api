@@ -4,7 +4,7 @@ public import JSON
 public import JSON_Macros
 
 extension ElevenLabs {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct PaginatedResultTicketRequesterResponse: Hashable, Sendable, JSON.Coded {
         public var results: [ElevenLabs.TicketRequesterResponse]
         public var hasMore: Bool
@@ -19,7 +19,7 @@ extension ElevenLabs {
 }
 
 extension ElevenLabs {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct PaginatedResultTicketTagResponse: Hashable, Sendable, JSON.Coded {
         public var results: [ElevenLabs.TicketTagResponse]
         public var hasMore: Bool

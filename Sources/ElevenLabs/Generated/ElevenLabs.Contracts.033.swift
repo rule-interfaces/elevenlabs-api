@@ -1,28 +1,31 @@
 public import ElevenLabs_Calls_1
 import ElevenLabs_Contracts_2
 import ElevenLabs_Contracts_6
-public import ElevenLabs_Types
 public import ElevenLabs_Types_3
-public import ElevenLabs_Types_4
+public import JSON
 
 extension ElevenLabs.Path.V1.Convai.Realtime {
-    public struct ConversationGroups: Sendable {
+    public struct ConversationGroup: Sendable {
         package let contract: ElevenLabsContracts.API
+        package let conversationGroupId: String
     }
 }
 
 extension ElevenLabs.Path.V1.Convai.Realtime {
-    public var conversationGroups: ElevenLabs.Path.V1.Convai.Realtime.ConversationGroups { .init(contract: contract) }
+    public func conversationGroup(_ conversationGroupId: String) -> ElevenLabs.Path.V1.Convai.Realtime.ConversationGroup { .init(contract: contract, conversationGroupId: conversationGroupId) }
 }
 
-extension ElevenLabs.Path.V1.Convai.Realtime.ConversationGroups {
-    public func list(pageSize: Int64? = nil, search: String? = nil, cursor: String? = nil) async throws(ElevenLabs.Failure) -> ElevenLabs.ConversationGroupsResponseModel {
-        try await self.contract.v1.convai.realtime.conversationGroups.list(
-            ElevenLabsContracts2.V1.Convai.Realtime.ConversationGroups.Request.ListQuery(pageSize: pageSize, search: search, cursor: cursor)
+extension ElevenLabs.Path.V1.Convai.Realtime.ConversationGroup {
+    public func get() async throws(ElevenLabs.Failure) -> ElevenLabs.ConversationGroupResponseModel {
+        try await self.contract.v1.convai.realtime.conversationGroups.get(conversationGroupId: self.conversationGroupId)
+    }
+
+    public func update(title: String? = nil, description: String? = nil) async throws(ElevenLabs.Failure) -> ElevenLabs.ConversationGroupResponseModel {
+        try await self.contract.v1.convai.realtime.conversationGroups.update(
+            conversationGroupId: self.conversationGroupId,
+            ElevenLabsContracts2.V1.Convai.Realtime.ConversationGroups.Request.Update(title: title, description: description)
         )
     }
 
-    public func create(title: String, description: String? = nil) async throws(ElevenLabs.Failure) -> ElevenLabs.ConversationGroupResponseModel {
-        try await self.contract.v1.convai.realtime.conversationGroups.create(ElevenLabsContracts2.V1.Convai.Realtime.ConversationGroups.Request.Create(title: title, description: description))
-    }
+    public func delete() async throws(ElevenLabs.Failure) -> JSON { try await self.contract.v1.convai.realtime.conversationGroups.delete(conversationGroupId: self.conversationGroupId) }
 }

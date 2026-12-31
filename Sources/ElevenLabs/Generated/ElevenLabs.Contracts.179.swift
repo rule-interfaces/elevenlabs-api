@@ -1,20 +1,35 @@
 public import ElevenLabs_Calls_1
 import ElevenLabs_Contracts_5
-public import ElevenLabs_Types
-public import ElevenLabs_Types_2
+public import ElevenLabs_Types_5
 
-extension ElevenLabs.Path.V1.Reception.Team {
-    public struct Members: Sendable {
+extension ElevenLabs.Path.V1.Reception {
+    public struct Conversations: Sendable {
         package let contract: ElevenLabsContracts.API
     }
 }
 
-extension ElevenLabs.Path.V1.Reception.Team {
-    public var members: ElevenLabs.Path.V1.Reception.Team.Members { .init(contract: contract) }
+extension ElevenLabs.Path.V1.Reception {
+    public var conversations: ElevenLabs.Path.V1.Reception.Conversations { .init(contract: contract) }
 }
 
-extension ElevenLabs.Path.V1.Reception.Team.Members {
-    public func list(xiWorkspaceId: String) async throws(ElevenLabs.Failure) -> [ElevenLabs.ReceptionTeamMemberResponse] {
-        try await self.contract.v1.reception.team.members.list(ElevenLabsContracts5.V1.Reception.Team.Members.Request.ListHeaders(xiWorkspaceId: xiWorkspaceId))
+extension ElevenLabs.Path.V1.Reception.Conversations {
+    public func list(
+        xiWorkspaceId: String,
+        agentId: String? = nil,
+        cursor: String? = nil,
+        pageSize: Int64? = nil,
+        callStartAfterUnix: Int64? = nil,
+        callStartBeforeUnix: Int64? = nil
+    ) async throws(ElevenLabs.Failure) -> ElevenLabs.ReceptionConversationsPage {
+        try await self.contract.v1.reception.conversations.list(
+            ElevenLabsContracts5.V1.Reception.Conversations.Request.ListQuery(
+                agentId: agentId,
+                cursor: cursor,
+                pageSize: pageSize,
+                callStartAfterUnix: callStartAfterUnix,
+                callStartBeforeUnix: callStartBeforeUnix
+            ),
+            ElevenLabsContracts5.V1.Reception.Conversations.Request.ListHeaders(xiWorkspaceId: xiWorkspaceId)
+        )
     }
 }

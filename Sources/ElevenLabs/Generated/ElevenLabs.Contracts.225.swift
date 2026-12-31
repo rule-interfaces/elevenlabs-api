@@ -1,66 +1,62 @@
 public import ElevenLabs_Calls_1
-import ElevenLabs_Contracts_4
-public import ElevenLabs_Types
-public import ElevenLabs_Types_1
-public import ElevenLabs_Types_2
-public import ElevenLabs_Types_3
-public import ElevenLabs_Types_5
 public import ElevenLabs_Types_6
 
-extension ElevenLabs.Path.V1 {
-    public struct SpeechEngineStep: Sendable {
+extension ElevenLabs.Path.V2 {
+    public struct Voices: Sendable {
         package let contract: ElevenLabsContracts.API
-        package let speechEngineId: String
     }
 }
 
-extension ElevenLabs.Path.V1 {
-    public func speechEngine(_ speechEngineId: String) -> ElevenLabs.Path.V1.SpeechEngineStep { .init(contract: contract, speechEngineId: speechEngineId) }
+extension ElevenLabs.Path.V2 {
+    public var voices: ElevenLabs.Path.V2.Voices { .init(contract: contract) }
 }
 
-extension ElevenLabs.Path.V1.SpeechEngineStep {
-    public func get() async throws(ElevenLabs.Failure) -> ElevenLabs.SpeechEngineResponse { try await self.contract.v1.speechEngine.get(speechEngineId: self.speechEngineId) }
-
-    public func update(
-        name: String? = nil,
-        speechEngine: ElevenLabs.SpeechEngineConfig? = nil,
-        asr: ElevenLabs.ASRConversationalConfig? = nil,
-        tts: ElevenLabs.TTSConversationalConfigInput? = nil,
-        turn: ElevenLabs.BaseTurnConfig? = nil,
-        vad: ElevenLabs.VADConfig? = nil,
-        conversation: ElevenLabs.ConversationConfigInput? = nil,
-        privacy: ElevenLabs.PrivacyConfigInput? = nil,
-        callLimits: ElevenLabs.AgentCallLimits? = nil,
-        auth: ElevenLabs.SpeechEngineAuthConfig? = nil,
-        language: String? = nil,
-        cascadeTimeoutSeconds: Double? = nil,
-        tags: [String]? = nil,
-        overrides: ElevenLabs.SpeechEngineConversationInitiationClientDataConfig? = nil
-    ) async throws(ElevenLabs.Failure) -> ElevenLabs.SpeechEngineResponse {
-        try await self.contract.v1.speechEngine.update(
-            speechEngineId: self.speechEngineId,
-            ElevenLabsContracts4.V1.SpeechEngine.Request.Update(
-                name: name,
-                speechEngine: speechEngine,
-                asr: asr,
-                tts: tts,
-                turn: turn,
-                vad: vad,
-                conversation: conversation,
-                privacy: privacy,
-                callLimits: callLimits,
-                auth: auth,
+extension ElevenLabs.Path.V2.Voices {
+    public func list(
+        nextPageToken: String? = nil,
+        pageSize: Int64? = nil,
+        search: String? = nil,
+        sort: String? = nil,
+        sortDirection: String? = nil,
+        voiceType: String? = nil,
+        category: String? = nil,
+        fineTuningState: String? = nil,
+        collectionId: String? = nil,
+        gender: String? = nil,
+        age: String? = nil,
+        language: [String]? = nil,
+        accent: String? = nil,
+        useCases: [String]? = nil,
+        minNoticePeriodDays: Int64? = nil,
+        includeCustomRates: Bool? = nil,
+        includeLiveModerated: Bool? = nil,
+        highQuality: Bool? = nil,
+        includeTotalCount: Bool? = nil,
+        voiceIds: [String]? = nil
+    ) async throws(ElevenLabs.Failure) -> ElevenLabs.GetVoicesV2ResponseModel {
+        try await self.contract.v2.voices.list(
+            ElevenLabsContracts.API.V2.Voices.Request.ListQuery(
+                nextPageToken: nextPageToken,
+                pageSize: pageSize,
+                search: search,
+                sort: sort,
+                sortDirection: sortDirection,
+                voiceType: voiceType,
+                category: category,
+                fineTuningState: fineTuningState,
+                collectionId: collectionId,
+                gender: gender,
+                age: age,
                 language: language,
-                cascadeTimeoutSeconds: cascadeTimeoutSeconds,
-                tags: tags,
-                overrides: overrides
+                accent: accent,
+                useCases: useCases,
+                minNoticePeriodDays: minNoticePeriodDays,
+                includeCustomRates: includeCustomRates,
+                includeLiveModerated: includeLiveModerated,
+                highQuality: highQuality,
+                includeTotalCount: includeTotalCount,
+                voiceIds: voiceIds
             )
         )
-    }
-
-    public func delete() async throws(ElevenLabs.Failure) { try await self.contract.v1.speechEngine.delete(speechEngineId: self.speechEngineId) }
-
-    public func duplicate(_ request: ElevenLabs.DuplicateSpeechEngineRequest) async throws(ElevenLabs.Failure) -> ElevenLabs.SpeechEngineResponse {
-        try await self.contract.v1.speechEngine.duplicate(speechEngineId: self.speechEngineId, request)
     }
 }

@@ -18,7 +18,7 @@ extension ElevenLabs {
 }
 
 extension ElevenLabs {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct CampaignProgressResponse: Hashable, Sendable, JSON.Coded {
         public var leads: ElevenLabs.LeadsProgress
         public var conversations: ElevenLabs.ConversationProgress

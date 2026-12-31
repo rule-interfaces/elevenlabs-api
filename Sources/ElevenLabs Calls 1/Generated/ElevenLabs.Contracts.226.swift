@@ -1,8 +1,10 @@
 public import ElevenLabs_Contracts_2
 import ElevenLabs_Contracts_6
-public import ElevenLabs_Types
 public import ElevenLabs_Types_2
 public import ElevenLabs_Types_4
+public import HTTP
+public import HTTP_Router
+public import HTTP_Router_Multipart
 
 extension ElevenLabs.Path.V1.Convai {
     public struct KnowledgeBase: Sendable {
@@ -47,9 +49,14 @@ extension ElevenLabs.Path.V1.Convai.KnowledgeBase {
 
     @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func create(
-        _ query: ElevenLabsContracts2.V1.Convai.KnowledgeBase.Request.CreateQuery,
-        _ request: ElevenLabsContracts2.V1.Convai.KnowledgeBase.Request.Create
+        agentId: String? = nil,
+        file: HTTP.Body.Multipart.File? = nil,
+        name: String? = nil,
+        url: String? = nil
     ) async throws(ElevenLabs.Failure) -> ElevenLabs.AddKnowledgeBaseResponseModel {
-        try await self.contract.v1.convai.knowledgeBase.create(query, request)
+        try await self.contract.v1.convai.knowledgeBase.create(
+            ElevenLabsContracts2.V1.Convai.KnowledgeBase.Request.CreateQuery(agentId: agentId),
+            ElevenLabsContracts2.V1.Convai.KnowledgeBase.Request.Create(file: file, name: name, url: url)
+        )
     }
 }

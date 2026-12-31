@@ -1,22 +1,18 @@
 public import ElevenLabs_Calls_1
-import ElevenLabs_Contracts_4
-public import ElevenLabs_Types
-public import ElevenLabs_Types_2
+import ElevenLabs_Contracts_5
+public import ElevenLabs_Types_3
 
-extension ElevenLabs.Path.V1.Productions.Order {
+extension ElevenLabs.Path.V1.Flows.Video {
     public struct Item: Sendable {
         package let contract: ElevenLabsContracts.API
-        package let orderId: String
-        package let itemId: String
+        package let generationId: String
     }
 }
 
-extension ElevenLabs.Path.V1.Productions.Order {
-    public func item(_ itemId: String) -> ElevenLabs.Path.V1.Productions.Order.Item { .init(contract: contract, orderId: orderId, itemId: itemId) }
+extension ElevenLabs.Path.V1.Flows.Video {
+    public func callAsFunction(_ generationId: String) -> ElevenLabs.Path.V1.Flows.Video.Item { .init(contract: contract, generationId: generationId) }
 }
 
-extension ElevenLabs.Path.V1.Productions.Order.Item {
-    public func delete() async throws(ElevenLabs.Failure) -> ElevenLabs.RemoveOrderItemResponse {
-        try await self.contract.v1.productions.orders.items.delete(orderId: self.orderId, itemId: self.itemId)
-    }
+extension ElevenLabs.Path.V1.Flows.Video.Item {
+    public func get() async throws(ElevenLabs.Failure) -> ElevenLabs.MediaGenerationResponse { try await self.contract.v1.flows.video.get(generationId: self.generationId) }
 }

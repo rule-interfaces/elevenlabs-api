@@ -1,27 +1,62 @@
 public import ElevenLabs_Calls_1
-import ElevenLabs_Contracts_2
+public import ElevenLabs_Contracts_2
 import ElevenLabs_Contracts_6
-public import ElevenLabs_Types
-public import ElevenLabs_Types_3
+public import ElevenLabs_Types_1
+public import ElevenLabs_Types_6
+public import JSON
 
-extension ElevenLabs.Path.V1.Convai.Secret {
-    public struct ResourceType: Sendable {
+extension ElevenLabs.Path.V1.Convai {
+    public struct McpServer: Sendable {
         package let contract: ElevenLabsContracts.API
-        package let secretId: String
-        package let resourceType: String
+        package let mcpServerId: String
     }
 }
 
-extension ElevenLabs.Path.V1.Convai.Secret {
-    public func resourceType(_ resourceType: String) -> ElevenLabs.Path.V1.Convai.Secret.ResourceType { .init(contract: contract, secretId: secretId, resourceType: resourceType) }
+extension ElevenLabs.Path.V1.Convai {
+    public func mcpServer(_ mcpServerId: String) -> ElevenLabs.Path.V1.Convai.McpServer { .init(contract: contract, mcpServerId: mcpServerId) }
 }
 
-extension ElevenLabs.Path.V1.Convai.Secret.ResourceType {
-    public func get(pageSize: Int64? = nil, cursor: String? = nil) async throws(ElevenLabs.Failure) -> ElevenLabs.GetSecretDependenciesResponseModel {
-        try await self.contract.v1.convai.secrets.dependencies.get(
-            secretId: self.secretId,
-            resourceType: self.resourceType,
-            ElevenLabsContracts2.V1.Convai.Secrets.Dependencies.Request.GetQuery(pageSize: pageSize, cursor: cursor)
+extension ElevenLabs.Path.V1.Convai.McpServer {
+    public func get() async throws(ElevenLabs.Failure) -> ElevenLabs.MCPServerResponseModel { try await self.contract.v1.convai.mcpServers.get(mcpServerId: self.mcpServerId) }
+
+    public func update(
+        approvalPolicy: ElevenLabsContracts2.V1.Convai.McpServers.Request.Update.ApprovalPolicy? = nil,
+        forcePreToolSpeech: Bool? = nil,
+        preToolSpeech: ElevenLabsContracts2.V1.Convai.McpServers.Request.Update.PreToolSpeech? = nil,
+        disableInterruptions: Bool? = nil,
+        interruptionMode: ElevenLabsContracts2.V1.Convai.McpServers.Request.Update.InterruptionMode? = nil,
+        toolCallSound: ElevenLabsContracts2.V1.Convai.McpServers.Request.Update.ToolCallSound? = nil,
+        toolCallSoundBehavior: ElevenLabsContracts2.V1.Convai.McpServers.Request.Update.ToolCallSoundBehavior? = nil,
+        executionMode: ElevenLabsContracts2.V1.Convai.McpServers.Request.Update.ExecutionMode? = nil,
+        largeResultHandling: ElevenLabs.LargeResultHandling? = nil,
+        responseTimeoutSecs: Int64? = nil,
+        requestHeaders: [String: ElevenLabsContracts2.V1.Convai.McpServers.Request.Update.RequestHeaders]? = nil,
+        requestMeta: [String: ElevenLabsContracts2.V1.Convai.McpServers.Request.Update.RequestMeta]? = nil,
+        disableCompression: Bool? = nil,
+        secretToken: ElevenLabs.ConvAISecretLocator? = nil,
+        authConnection: ElevenLabsContracts2.V1.Convai.McpServers.Request.Update.AuthConnection? = nil
+    ) async throws(ElevenLabs.Failure) -> ElevenLabs.MCPServerResponseModel {
+        try await self.contract.v1.convai.mcpServers.update(
+            mcpServerId: self.mcpServerId,
+            ElevenLabsContracts2.V1.Convai.McpServers.Request.Update(
+                approvalPolicy: approvalPolicy,
+                forcePreToolSpeech: forcePreToolSpeech,
+                preToolSpeech: preToolSpeech,
+                disableInterruptions: disableInterruptions,
+                interruptionMode: interruptionMode,
+                toolCallSound: toolCallSound,
+                toolCallSoundBehavior: toolCallSoundBehavior,
+                executionMode: executionMode,
+                largeResultHandling: largeResultHandling,
+                responseTimeoutSecs: responseTimeoutSecs,
+                requestHeaders: requestHeaders,
+                requestMeta: requestMeta,
+                disableCompression: disableCompression,
+                secretToken: secretToken,
+                authConnection: authConnection
+            )
         )
     }
+
+    public func delete() async throws(ElevenLabs.Failure) -> JSON { try await self.contract.v1.convai.mcpServers.delete(mcpServerId: self.mcpServerId) }
 }

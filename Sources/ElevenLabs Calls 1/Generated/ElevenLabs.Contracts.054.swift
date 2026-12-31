@@ -1,5 +1,4 @@
 public import ElevenLabs_Contracts_3
-public import ElevenLabs_Types
 public import ElevenLabs_Types_4
 
 extension ElevenLabs.Path.V1.TextToVoice {
@@ -15,9 +14,35 @@ extension ElevenLabs.Path.V1.TextToVoice {
 
 extension ElevenLabs.Path.V1.TextToVoice.Item {
     public func remix(
-        _ query: ElevenLabsContracts3.V1.TextToVoice.Request.RemixQuery,
-        _ request: ElevenLabsContracts3.V1.TextToVoice.Request.Remix
+        voiceDescription: String,
+        outputFormat: ElevenLabsContracts3.V1.TextToVoice.Request.RemixQuery.OutputFormat? = nil,
+        text: String? = nil,
+        autoGenerateText: Bool? = nil,
+        loudness: Double? = nil,
+        seed: Int64? = nil,
+        guidanceScale: Double? = nil,
+        streamPreviews: Bool? = nil,
+        remixingSessionId: String? = nil,
+        remixingSessionIterationId: String? = nil,
+        promptStrength: Double? = nil,
+        modelId: ElevenLabsContracts3.V1.TextToVoice.Request.Remix.ModelId? = nil
     ) async throws(ElevenLabs.Failure) -> ElevenLabs.VoicePreviewsResponseModel {
-        try await self.contract.v1.textToVoice.remix(voiceId: self.voiceId, query, request)
+        try await self.contract.v1.textToVoice.remix(
+            voiceId: self.voiceId,
+            ElevenLabsContracts3.V1.TextToVoice.Request.RemixQuery(outputFormat: outputFormat),
+            ElevenLabsContracts3.V1.TextToVoice.Request.Remix(
+                voiceDescription: voiceDescription,
+                text: text,
+                autoGenerateText: autoGenerateText,
+                loudness: loudness,
+                seed: seed,
+                guidanceScale: guidanceScale,
+                streamPreviews: streamPreviews,
+                remixingSessionId: remixingSessionId,
+                remixingSessionIterationId: remixingSessionIterationId,
+                promptStrength: promptStrength,
+                modelId: modelId
+            )
+        )
     }
 }

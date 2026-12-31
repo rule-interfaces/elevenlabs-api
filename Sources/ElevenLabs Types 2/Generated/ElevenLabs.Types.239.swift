@@ -3,7 +3,7 @@ public import JSON
 public import JSON_Macros
 
 extension ElevenLabs {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct TicketEventAIAgentAuthorResponse: Hashable, Sendable, JSON.Coded {
         public let type: ElevenLabs.TicketEventAIAgentAuthorResponse.TypeValue
         public var id: String

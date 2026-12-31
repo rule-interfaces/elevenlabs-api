@@ -4,7 +4,7 @@ public import JSON
 public import JSON_Macros
 
 extension ElevenLabs {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct TwilioWarmConferenceTransferConfigOutput: Hashable, Sendable, JSON.Coded {
         public var transferDestination: ElevenLabs.TwilioWarmConferenceTransferConfigOutput.TransferDestination
         public let type: ElevenLabs.TwilioWarmConferenceTransferConfigOutput.TypeValue

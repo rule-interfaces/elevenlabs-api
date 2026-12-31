@@ -61,7 +61,7 @@ extension ElevenLabsContracts5.V1.Reception.CustomerFacingAgents.Conversations.R
 }
 
 extension ElevenLabsContracts5.V1.Reception.CustomerFacingAgents.Conversations.Request {
-    public struct ListHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListHeaders: Hashable, HTTP.Header.Record {
         public var xiWorkspaceId: String
 
         public init(xiWorkspaceId: String) {

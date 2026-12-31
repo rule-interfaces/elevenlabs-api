@@ -1,5 +1,4 @@
 public import ElevenLabs_Contracts_4
-public import ElevenLabs_Types
 public import JSON
 
 extension ElevenLabs.Path.V1.SpeechToText {

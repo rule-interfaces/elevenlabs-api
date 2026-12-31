@@ -1,5 +1,4 @@
 public import ElevenLabs_Contracts_4
-public import ElevenLabs_Types
 public import ElevenLabs_Types_2
 
 extension ElevenLabs.Path.V1.Workspace.Group {

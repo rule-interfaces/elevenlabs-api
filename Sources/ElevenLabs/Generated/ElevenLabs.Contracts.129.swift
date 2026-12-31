@@ -1,19 +1,21 @@
 public import ElevenLabs_Calls_1
 import ElevenLabs_Contracts_5
-public import ElevenLabs_Types
-public import ElevenLabs_Types_3
+public import ElevenLabs_Types_6
 
-extension ElevenLabs.Path.V1.Flows.Image {
-    public struct Item: Sendable {
+extension ElevenLabs.Path.V1.Flows {
+    public struct Templates: Sendable {
         package let contract: ElevenLabsContracts.API
-        package let generationId: String
     }
 }
 
-extension ElevenLabs.Path.V1.Flows.Image {
-    public func callAsFunction(_ generationId: String) -> ElevenLabs.Path.V1.Flows.Image.Item { .init(contract: contract, generationId: generationId) }
+extension ElevenLabs.Path.V1.Flows {
+    public var templates: ElevenLabs.Path.V1.Flows.Templates { .init(contract: contract) }
 }
 
-extension ElevenLabs.Path.V1.Flows.Image.Item {
-    public func get() async throws(ElevenLabs.Failure) -> ElevenLabs.MediaGenerationResponse { try await self.contract.v1.flows.image.get(generationId: self.generationId) }
+extension ElevenLabs.Path.V1.Flows.Templates {
+    public func list(cursor: String? = nil, pageSize: Int64? = nil, versionsPerTemplate: Int64? = nil, search: String? = nil) async throws(ElevenLabs.Failure) -> ElevenLabs.TemplateListResponse {
+        try await self.contract.v1.flows.templates.list(
+            ElevenLabsContracts5.V1.Flows.Templates.Request.ListQuery(cursor: cursor, pageSize: pageSize, versionsPerTemplate: versionsPerTemplate, search: search)
+        )
+    }
 }

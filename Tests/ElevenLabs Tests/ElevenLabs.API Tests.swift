@@ -46,7 +46,7 @@ extension `ElevenLabs.API Tests` {
 
     @Test
     func `speech is given as the audio's bytes`() async throws {
-        let audio = try await Self.answering(.ok, "ID3").v1.textToSpeech("voice").convert(.init(), .init(text: "Hello"))
+        let audio = try await Self.answering(.ok, "ID3").v1.textToSpeech("voice").convert(text: "Hello")
 
         #expect(Self.text(audio) == "ID3")
     }
@@ -55,7 +55,7 @@ extension `ElevenLabs.API Tests` {
     func `streamed speech is given a chunk at a time`() async throws {
         let elevenLabs = ElevenLabs.Path(ElevenLabs.API(over: Wire(chunks: ["ID3", "audio"])))
         var chunks: [Swift.String] = []
-        for try await chunk in try await elevenLabs.v1.textToSpeech("voice").stream(.init(), .init(text: "Hello")) {
+        for try await chunk in try await elevenLabs.v1.textToSpeech("voice").stream(text: "Hello") {
             chunks.append(Self.text(chunk))
         }
 
@@ -68,7 +68,7 @@ extension `ElevenLabs.API Tests` {
             {"language_code":"en","language_probability":0.98,"text":"Hello world!","words":[{"text":"Hello","start":0,"end":0.5,"type":"word","speaker_id":"speaker_1","logprob":-0.124}]}
             """#
         let file = HTTP.Body.Multipart.File(name: "a.mp3", content: "ID3".utf8.map(Byte.init(bitPattern:)))
-        let reply = try await Self.answering(.ok, example).v1.speechToText.create(.init(), .init(modelId: "scribe_v2", file: file))
+        let reply = try await Self.answering(.ok, example).v1.speechToText.create(modelId: "scribe_v2", file: file)
 
         guard case .ok(.speechToTextChunkResponseModel(let transcript)) = reply else {
             Issue.record("not read as a transcript of one channel")

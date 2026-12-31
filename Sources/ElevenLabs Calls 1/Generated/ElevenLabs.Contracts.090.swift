@@ -1,5 +1,4 @@
 public import ElevenLabs_Contracts_3
-public import ElevenLabs_Types
 public import ElevenLabs_Types_1
 
 extension ElevenLabs.Path.V1.Dubbing.ResourceStep.Render {

@@ -18,7 +18,7 @@ extension ElevenLabs {
 }
 
 extension ElevenLabs {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct PaginatedResultAgentMergeProposalResponse: Hashable, Sendable, JSON.Coded {
         public var results: [ElevenLabs.AgentMergeProposalResponse]
         public var hasMore: Bool

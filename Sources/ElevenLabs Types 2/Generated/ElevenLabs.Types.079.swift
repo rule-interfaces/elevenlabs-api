@@ -16,7 +16,7 @@ extension ElevenLabs {
 }
 
 extension ElevenLabs {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct ResellerWorkspaceOnboardingResponse: Hashable, Sendable, JSON.Coded {
         public var customerFacingAgentId: String
         public var onboardingCompletedAtUnix: Int64?

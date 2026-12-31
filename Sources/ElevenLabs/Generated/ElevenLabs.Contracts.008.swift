@@ -1,48 +1,36 @@
 public import ElevenLabs_Calls_1
 import ElevenLabs_Contracts_2
 import ElevenLabs_Contracts_6
-public import ElevenLabs_Types
-public import ElevenLabs_Types_1
+public import ElevenLabs_Types_2
 public import ElevenLabs_Types_5
-public import ElevenLabs_Types_6
 
-extension ElevenLabs.Path.V1.Convai.BatchCalling {
-    public struct Submit: Sendable {
+extension ElevenLabs.Path.V1.Convai.SipTrunk {
+    public struct OutboundCall: Sendable {
         package let contract: ElevenLabsContracts.API
     }
 }
 
-extension ElevenLabs.Path.V1.Convai.BatchCalling {
-    public var submit: ElevenLabs.Path.V1.Convai.BatchCalling.Submit { .init(contract: contract) }
+extension ElevenLabs.Path.V1.Convai.SipTrunk {
+    public var outboundCall: ElevenLabs.Path.V1.Convai.SipTrunk.OutboundCall { .init(contract: contract) }
 }
 
-extension ElevenLabs.Path.V1.Convai.BatchCalling.Submit {
+extension ElevenLabs.Path.V1.Convai.SipTrunk.OutboundCall {
     public func create(
-        callName: String,
         agentId: String,
-        recipients: [ElevenLabs.OutboundCallRecipient],
-        scheduledTimeUnix: Int64? = nil,
-        agentPhoneNumberId: String? = nil,
-        whatsappParams: ElevenLabs.BatchCallWhatsAppParams? = nil,
-        timezone: String? = nil,
-        branchId: String? = nil,
-        environment: String? = nil,
+        agentPhoneNumberId: String,
+        toNumber: String,
+        conversationInitiationClientData: ElevenLabs.ConversationInitiationClientDataRequestInput? = nil,
         telephonyCallConfig: ElevenLabs.TelephonyCallConfigInput? = nil,
-        targetConcurrencyLimit: Int64? = nil
-    ) async throws(ElevenLabs.Failure) -> ElevenLabs.BatchCallResponse {
-        try await self.contract.v1.convai.batchCalling.submit.create(
-            ElevenLabsContracts2.V1.Convai.BatchCalling.Submit.Request.Create(
-                callName: callName,
+        async: Bool? = nil
+    ) async throws(ElevenLabs.Failure) -> ElevenLabs.SIPTrunkOutboundCallResponse {
+        try await self.contract.v1.convai.sipTrunk.outboundCall.create(
+            ElevenLabsContracts2.V1.Convai.SipTrunk.OutboundCall.Request.Create(
                 agentId: agentId,
-                recipients: recipients,
-                scheduledTimeUnix: scheduledTimeUnix,
                 agentPhoneNumberId: agentPhoneNumberId,
-                whatsappParams: whatsappParams,
-                timezone: timezone,
-                branchId: branchId,
-                environment: environment,
+                toNumber: toNumber,
+                conversationInitiationClientData: conversationInitiationClientData,
                 telephonyCallConfig: telephonyCallConfig,
-                targetConcurrencyLimit: targetConcurrencyLimit
+                async: async
             )
         )
     }

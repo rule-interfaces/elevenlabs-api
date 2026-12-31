@@ -43,7 +43,7 @@ extension ElevenLabsContracts5.V1.Reception.Conversations.Recording {
 }
 
 extension ElevenLabsContracts5.V1.Reception.Conversations.Recording.Request {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var xiWorkspaceId: String
 
         public init(xiWorkspaceId: String) {

@@ -14,7 +14,7 @@ extension ElevenLabs {
 }
 
 extension ElevenLabs {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct PronunciationDictionaryVersionLocatorDBModel: Hashable, Sendable, JSON.Coded {
         public var pronunciationDictionaryId: String
         public var versionId: String?

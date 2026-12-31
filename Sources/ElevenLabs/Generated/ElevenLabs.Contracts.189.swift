@@ -1,31 +1,31 @@
 public import ElevenLabs_Calls_1
-public import ElevenLabs_Contracts_5
-public import ElevenLabs_Types
-public import ElevenLabs_Types_5
+import ElevenLabs_Contracts_5
+public import ElevenLabs_Types_2
 
-extension ElevenLabs.Path.V1.Reception {
-    public struct Agent: Sendable {
+extension ElevenLabs.Path.V1.Reception.Agent {
+    public struct Procedures: Sendable {
         package let contract: ElevenLabsContracts.API
         package let agentId: String
     }
 }
 
-extension ElevenLabs.Path.V1.Reception {
-    public func agent(_ agentId: String) -> ElevenLabs.Path.V1.Reception.Agent { .init(contract: contract, agentId: agentId) }
+extension ElevenLabs.Path.V1.Reception.Agent {
+    public var procedures: ElevenLabs.Path.V1.Reception.Agent.Procedures { .init(contract: contract, agentId: agentId) }
 }
 
-extension ElevenLabs.Path.V1.Reception.Agent {
-    public func update(
-        _ headers: ElevenLabsContracts5.V1.Reception.CustomerFacingAgents.Request.UpdateHeaders,
-        _ request: ElevenLabsContracts5.V1.Reception.CustomerFacingAgents.Request.Update
-    ) async throws(ElevenLabs.Failure) -> ElevenLabs.ReceptionCustomerFacingAgentResponse {
-        try await self.contract.v1.reception.customerFacingAgents.update(agentId: self.agentId, headers, request)
+extension ElevenLabs.Path.V1.Reception.Agent.Procedures {
+    public func list(xiWorkspaceId: String) async throws(ElevenLabs.Failure) -> [ElevenLabs.ReceptionProcedureResponse] {
+        try await self.contract.v1.reception.customerFacingAgents.procedures.list(
+            agentId: self.agentId,
+            ElevenLabsContracts5.V1.Reception.CustomerFacingAgents.Procedures.Request.ListHeaders(xiWorkspaceId: xiWorkspaceId)
+        )
     }
 
-    public func activate(xiWorkspaceId: String) async throws(ElevenLabs.Failure) -> ElevenLabs.ReceptionCustomerFacingAgentResponse {
-        try await self.contract.v1.reception.customerFacingAgents.activate(
+    public func create(name: String, trigger: String, xiWorkspaceId: String, body: String? = nil) async throws(ElevenLabs.Failure) -> ElevenLabs.ReceptionProcedure {
+        try await self.contract.v1.reception.customerFacingAgents.procedures.create(
             agentId: self.agentId,
-            ElevenLabsContracts5.V1.Reception.CustomerFacingAgents.Request.ActivateHeaders(xiWorkspaceId: xiWorkspaceId)
+            ElevenLabsContracts5.V1.Reception.CustomerFacingAgents.Procedures.Request.CreateHeaders(xiWorkspaceId: xiWorkspaceId),
+            ElevenLabsContracts5.V1.Reception.CustomerFacingAgents.Procedures.Request.Create(name: name, trigger: trigger, body: body)
         )
     }
 }

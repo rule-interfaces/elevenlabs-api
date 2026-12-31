@@ -17,7 +17,7 @@ extension ElevenLabs {
 }
 
 extension ElevenLabs {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct DubbingMetadataPageResponseModel: Hashable, Sendable, JSON.Coded {
         public var dubs: [ElevenLabs.DubbingMetadataResponse]
         public var hasMore: Bool

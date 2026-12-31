@@ -45,7 +45,7 @@ extension ElevenLabsContracts5.V1.Reception.Products.Stock.Adjust {
 }
 
 extension ElevenLabsContracts5.V1.Reception.Products.Stock.Adjust.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var xiWorkspaceId: String
 
         public init(xiWorkspaceId: String) {

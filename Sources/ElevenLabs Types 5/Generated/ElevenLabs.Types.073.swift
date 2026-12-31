@@ -3,7 +3,7 @@ public import JSON
 public import JSON_Macros
 
 extension ElevenLabs {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct ReceptionConversationsPage: Hashable, Sendable, JSON.Coded {
         public var conversations: [ElevenLabs.ReceptionConversation]
         public var hasMore: Bool

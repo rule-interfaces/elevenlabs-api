@@ -2,7 +2,7 @@ public import JSON
 public import JSON_Macros
 
 extension ElevenLabs {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct PendingBlocksMetadataModel: Hashable, Sendable, JSON.Coded {
         public var blockIds: [String]
         public var targetGlobalOffsetMs: Int64?
@@ -15,7 +15,7 @@ extension ElevenLabs {
 }
 
 extension ElevenLabs {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct PendingExternalAudiosMetadataModel: Hashable, Sendable, JSON.Coded {
         public var externalAudioIds: [String]
         public var targetGlobalOffsetMs: Int64?

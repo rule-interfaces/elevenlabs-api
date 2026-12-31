@@ -122,7 +122,7 @@ extension ElevenLabsContracts4.V1.Music.Stream {
 }
 
 extension ElevenLabsContracts4.V1.Music.Stream.Reply {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var songId: String?
 
         public init(songId: String? = nil) {

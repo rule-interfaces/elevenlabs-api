@@ -98,7 +98,7 @@ extension ElevenLabsContracts3.V1.Dubbing.Resource {
 }
 
 extension ElevenLabsContracts3.V1.Dubbing.Resource.Request {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Language: Hashable, Sendable, JSON.Coded {
         public var language: String?
 
@@ -133,7 +133,7 @@ extension ElevenLabsContracts3.V1.Dubbing.Resource.Request {
 }
 
 extension ElevenLabsContracts3.V1.Dubbing.Resource.Request {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Translate: Hashable, Sendable, JSON.Coded {
         public var segments: [String]
         public var languages: [String]?
@@ -146,7 +146,7 @@ extension ElevenLabsContracts3.V1.Dubbing.Resource.Request {
 }
 
 extension ElevenLabsContracts3.V1.Dubbing.Resource.Request {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Dub: Hashable, Sendable, JSON.Coded {
         public var segments: [String]
         public var languages: [String]?

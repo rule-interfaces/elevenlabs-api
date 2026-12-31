@@ -4,7 +4,7 @@ public import JSON
 public import JSON_Macros
 
 extension ElevenLabs {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct SlackPlatformMetadata: Hashable, Sendable, JSON.Coded {
         @Absent(ElevenLabs.SlackPlatformMetadata.ConversationInitiationSource.slackIntegration)
         public let conversationInitiationSource: ElevenLabs.SlackPlatformMetadata.ConversationInitiationSource

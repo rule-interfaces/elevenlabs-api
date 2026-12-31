@@ -1,24 +1,39 @@
 public import ElevenLabs_Calls_1
-import ElevenLabs_Contracts_5
-public import ElevenLabs_Types
-public import ElevenLabs_Types_3
+public import ElevenLabs_Contracts_5
 
-extension ElevenLabs.Path.V1.Reception.Reseller.Workspace.Team.Invites {
-    public struct Revoke: Sendable {
+extension ElevenLabs.Path.V1.Reception.Reseller.Workspace {
+    public struct Subscription: Sendable {
         package let contract: ElevenLabsContracts.API
         package let workspaceId: String
     }
 }
 
-extension ElevenLabs.Path.V1.Reception.Reseller.Workspace.Team.Invites {
-    public var revoke: ElevenLabs.Path.V1.Reception.Reseller.Workspace.Team.Invites.Revoke { .init(contract: contract, workspaceId: workspaceId) }
+extension ElevenLabs.Path.V1.Reception.Reseller.Workspace {
+    public var subscription: ElevenLabs.Path.V1.Reception.Reseller.Workspace.Subscription { .init(contract: contract, workspaceId: workspaceId) }
 }
 
-extension ElevenLabs.Path.V1.Reception.Reseller.Workspace.Team.Invites.Revoke {
-    public func create(email: String) async throws(ElevenLabs.Failure) -> ElevenLabs.ReceptionResellerWorkspaceTeamResponse {
-        try await self.contract.v1.reception.reseller.workspaces.team.invites.revoke.create(
+extension ElevenLabs.Path.V1.Reception.Reseller.Workspace.Subscription {
+    public func create(
+        tierId: String,
+        billingPeriod: ElevenLabsContracts5.V1.Reception.Reseller.Workspaces.Subscription.Request.Create.BillingPeriod? = nil,
+        idempotencyKey: String? = nil
+    ) async throws(ElevenLabs.Failure) -> [String: String] {
+        try await self.contract.v1.reception.reseller.workspaces.subscription.create(
             workspaceId: self.workspaceId,
-            ElevenLabsContracts5.V1.Reception.Reseller.Workspaces.Team.Invites.Revoke.Request.Create(email: email)
+            ElevenLabsContracts5.V1.Reception.Reseller.Workspaces.Subscription.Request.Create(tierId: tierId, billingPeriod: billingPeriod, idempotencyKey: idempotencyKey)
         )
     }
+
+    public func update(
+        tierId: String,
+        billingPeriod: ElevenLabsContracts5.V1.Reception.Reseller.Workspaces.Subscription.Request.Update.BillingPeriod? = nil,
+        idempotencyKey: String? = nil
+    ) async throws(ElevenLabs.Failure) -> [String: String] {
+        try await self.contract.v1.reception.reseller.workspaces.subscription.update(
+            workspaceId: self.workspaceId,
+            ElevenLabsContracts5.V1.Reception.Reseller.Workspaces.Subscription.Request.Update(tierId: tierId, billingPeriod: billingPeriod, idempotencyKey: idempotencyKey)
+        )
+    }
+
+    public func delete() async throws(ElevenLabs.Failure) -> [String: String] { try await self.contract.v1.reception.reseller.workspaces.subscription.delete(workspaceId: self.workspaceId) }
 }

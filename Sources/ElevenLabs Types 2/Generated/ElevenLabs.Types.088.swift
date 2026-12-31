@@ -4,7 +4,7 @@ public import JSON
 public import JSON_Macros
 
 extension ElevenLabs {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct VoicePreviewResponseModel: Hashable, Sendable, JSON.Coded {
         @Named("audio_base_64")
         public var audioBase64: String

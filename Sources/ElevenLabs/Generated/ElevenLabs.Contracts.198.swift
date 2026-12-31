@@ -1,32 +1,23 @@
+public import Byte
 public import ElevenLabs_Calls_1
-public import ElevenLabs_Contracts_5
-public import ElevenLabs_Types
-public import ElevenLabs_Types_5
+import ElevenLabs_Contracts_5
 
-extension ElevenLabs.Path.V1.Reception {
-    public struct Location: Sendable {
+extension ElevenLabs.Path.V1.Reception.Conversation {
+    public struct Recording: Sendable {
         package let contract: ElevenLabsContracts.API
-        package let locationId: String
+        package let conversationId: String
     }
 }
 
-extension ElevenLabs.Path.V1.Reception {
-    public func location(_ locationId: String) -> ElevenLabs.Path.V1.Reception.Location { .init(contract: contract, locationId: locationId) }
+extension ElevenLabs.Path.V1.Reception.Conversation {
+    public var recording: ElevenLabs.Path.V1.Reception.Conversation.Recording { .init(contract: contract, conversationId: conversationId) }
 }
 
-extension ElevenLabs.Path.V1.Reception.Location {
-    public func get(xiWorkspaceId: String) async throws(ElevenLabs.Failure) -> ElevenLabs.ReceptionLocationResponse {
-        try await self.contract.v1.reception.locations.get(locationId: self.locationId, ElevenLabsContracts5.V1.Reception.Locations.Request.GetHeaders(xiWorkspaceId: xiWorkspaceId))
-    }
-
-    public func replace(
-        _ headers: ElevenLabsContracts5.V1.Reception.Locations.Request.ReplaceHeaders,
-        _ request: ElevenLabsContracts5.V1.Reception.Locations.Request.Replace
-    ) async throws(ElevenLabs.Failure) -> ElevenLabs.ReceptionLocationResponse {
-        try await self.contract.v1.reception.locations.replace(locationId: self.locationId, headers, request)
-    }
-
-    public func delete(xiWorkspaceId: String) async throws(ElevenLabs.Failure) -> [String: String] {
-        try await self.contract.v1.reception.locations.delete(locationId: self.locationId, ElevenLabsContracts5.V1.Reception.Locations.Request.DeleteHeaders(xiWorkspaceId: xiWorkspaceId))
+extension ElevenLabs.Path.V1.Reception.Conversation.Recording {
+    public func get(xiWorkspaceId: String) async throws(ElevenLabs.Failure) -> [Byte] {
+        try await self.contract.v1.reception.conversations.recording.get(
+            conversationId: self.conversationId,
+            ElevenLabsContracts5.V1.Reception.Conversations.Recording.Request.GetHeaders(xiWorkspaceId: xiWorkspaceId)
+        )
     }
 }

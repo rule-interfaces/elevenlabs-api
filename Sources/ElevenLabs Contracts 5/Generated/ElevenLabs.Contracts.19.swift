@@ -53,7 +53,7 @@ extension ElevenLabsContracts5.V1.Reception.PronunciationRules {
 }
 
 extension ElevenLabsContracts5.V1.Reception.PronunciationRules.Request {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var xiWorkspaceId: String
 
         public init(xiWorkspaceId: String) {
@@ -63,7 +63,7 @@ extension ElevenLabsContracts5.V1.Reception.PronunciationRules.Request {
 }
 
 extension ElevenLabsContracts5.V1.Reception.PronunciationRules.Request {
-    public struct ReplaceHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ReplaceHeaders: Hashable, HTTP.Header.Record {
         public var xiWorkspaceId: String
 
         public init(xiWorkspaceId: String) {

@@ -1,30 +1,26 @@
 public import ElevenLabs_Calls_1
-public import ElevenLabs_Contracts_2
+import ElevenLabs_Contracts_2
 import ElevenLabs_Contracts_6
-public import ElevenLabs_Types
-public import ElevenLabs_Types_1
-public import ElevenLabs_Types_5
+public import ElevenLabs_Types_2
+public import ElevenLabs_Types_4
 
-extension ElevenLabs.Path.V1.Convai.AnalysisItem {
-    public struct Attachments: Sendable {
+extension ElevenLabs.Path.V1.Convai {
+    public struct Secret: Sendable {
         package let contract: ElevenLabsContracts.API
-        package let analysisItemId: String
+        package let secretId: String
     }
 }
 
-extension ElevenLabs.Path.V1.Convai.AnalysisItem {
-    public var attachments: ElevenLabs.Path.V1.Convai.AnalysisItem.Attachments { .init(contract: contract, analysisItemId: analysisItemId) }
+extension ElevenLabs.Path.V1.Convai {
+    public func secret(_ secretId: String) -> ElevenLabs.Path.V1.Convai.Secret { .init(contract: contract, secretId: secretId) }
 }
 
-extension ElevenLabs.Path.V1.Convai.AnalysisItem.Attachments {
-    public func update(
-        source: ElevenLabsContracts2.V1.Convai.AnalysisItems.Attachments.Request.Update.Source,
-        attach: [ElevenLabs.AnalysisItemAttachmentDestination]? = nil,
-        detach: [ElevenLabs.AnalysisItemAttachmentDestination]? = nil
-    ) async throws(ElevenLabs.Failure) -> ElevenLabs.UpdateAnalysisItemAttachmentsResponseModel {
-        try await self.contract.v1.convai.analysisItems.attachments.update(
-            analysisItemId: self.analysisItemId,
-            ElevenLabsContracts2.V1.Convai.AnalysisItems.Attachments.Request.Update(source: source, attach: attach, detach: detach)
-        )
+extension ElevenLabs.Path.V1.Convai.Secret {
+    public func get() async throws(ElevenLabs.Failure) -> ElevenLabs.ConvAIWorkspaceStoredSecretConfig { try await self.contract.v1.convai.secrets.get(secretId: self.secretId) }
+
+    public func update(name: String, value: String) async throws(ElevenLabs.Failure) -> ElevenLabs.PostWorkspaceSecretResponseModel {
+        try await self.contract.v1.convai.secrets.update(secretId: self.secretId, ElevenLabsContracts2.V1.Convai.Secrets.Request.Update(name: name, value: value))
     }
+
+    public func delete() async throws(ElevenLabs.Failure) { try await self.contract.v1.convai.secrets.delete(secretId: self.secretId) }
 }

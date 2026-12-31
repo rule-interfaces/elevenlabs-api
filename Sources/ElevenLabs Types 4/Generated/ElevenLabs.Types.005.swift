@@ -5,7 +5,7 @@ public import JSON
 public import JSON_Macros
 
 extension ElevenLabs {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct WatermarkCheck: Hashable, Sendable, JSON.Coded {
         public var isDetected: Bool
         public var details: ElevenLabs.WatermarkDetails?

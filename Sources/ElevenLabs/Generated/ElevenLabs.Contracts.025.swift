@@ -1,32 +1,27 @@
 public import ElevenLabs_Calls_1
-public import ElevenLabs_Contracts_2
+import ElevenLabs_Contracts_2
 import ElevenLabs_Contracts_6
-public import ElevenLabs_Types
-public import ElevenLabs_Types_4
+public import ElevenLabs_Types_2
+public import ElevenLabs_Types_3
 
 extension ElevenLabs.Path.V1.Convai.OutboundCampaigns.Campaign {
-    public struct Calls: Sendable {
+    public struct Lead: Sendable {
         package let contract: ElevenLabsContracts.API
         package let campaignId: String
+        package let leadId: String
     }
 }
 
 extension ElevenLabs.Path.V1.Convai.OutboundCampaigns.Campaign {
-    public var calls: ElevenLabs.Path.V1.Convai.OutboundCampaigns.Campaign.Calls { .init(contract: contract, campaignId: campaignId) }
+    public func lead(_ leadId: String) -> ElevenLabs.Path.V1.Convai.OutboundCampaigns.Campaign.Lead { .init(contract: contract, campaignId: campaignId, leadId: leadId) }
 }
 
-extension ElevenLabs.Path.V1.Convai.OutboundCampaigns.Campaign.Calls {
-    public func list(
-        pageSize: Int64? = nil,
-        leadId: String? = nil,
-        status: ElevenLabsContracts2.V1.Convai.OutboundCampaigns.Campaigns.Calls.Request.ListQuery.Status? = nil,
-        callResult: [ElevenLabsContracts2.V1.Convai.OutboundCampaigns.Campaigns.Calls.Request.ListQuery.CallResult]? = nil,
-        stage: ElevenLabsContracts2.V1.Convai.OutboundCampaigns.Campaigns.Calls.Request.ListQuery.Stage? = nil,
-        cursor: String? = nil
-    ) async throws(ElevenLabs.Failure) -> ElevenLabs.CampaignCallsResponse {
-        try await self.contract.v1.convai.outboundCampaigns.campaigns.calls.list(
-            campaignId: self.campaignId,
-            ElevenLabsContracts2.V1.Convai.OutboundCampaigns.Campaigns.Calls.Request.ListQuery(pageSize: pageSize, leadId: leadId, status: status, callResult: callResult, stage: stage, cursor: cursor)
-        )
+extension ElevenLabs.Path.V1.Convai.OutboundCampaigns.Campaign.Lead {
+    public func get() async throws(ElevenLabs.Failure) -> ElevenLabs.LeadDetailResponse {
+        try await self.contract.v1.convai.outboundCampaigns.campaigns.leads.get(campaignId: self.campaignId, leadId: self.leadId)
+    }
+
+    public func delete() async throws(ElevenLabs.Failure) -> ElevenLabs.SuppressLeadResponse {
+        try await self.contract.v1.convai.outboundCampaigns.campaigns.leads.delete(campaignId: self.campaignId, leadId: self.leadId)
     }
 }

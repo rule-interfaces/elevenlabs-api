@@ -1,6 +1,6 @@
 public import ElevenLabs_Contracts_1
 import ElevenLabs_Contracts_6
-public import ElevenLabs_Types
+public import ElevenLabs_Types_1
 public import ElevenLabs_Types_4
 public import JSON
 
@@ -42,10 +42,17 @@ extension ElevenLabs.Path.V1.Convai.Agents.Item.Branch {
     }
 
     public func rebase(
-        _ query: ElevenLabsContracts1.V1.Convai.Agents.Branches.Request.RebaseQuery,
-        _ request: ElevenLabsContracts1.V1.Convai.Agents.Branches.Request.Rebase
+        sourceBranchId: String? = nil,
+        conflictResolutions: [ElevenLabs.ConflictResolution]? = nil,
+        branchTipId: String? = nil,
+        sourceTipId: String? = nil
     ) async throws(ElevenLabs.Failure) -> JSON {
-        try await self.contract.v1.convai.agents.branches.rebase(agentId: self.agentId, branchId: self.branchId, query, request)
+        try await self.contract.v1.convai.agents.branches.rebase(
+            agentId: self.agentId,
+            branchId: self.branchId,
+            ElevenLabsContracts1.V1.Convai.Agents.Branches.Request.RebaseQuery(sourceBranchId: sourceBranchId),
+            ElevenLabsContracts1.V1.Convai.Agents.Branches.Request.Rebase(conflictResolutions: conflictResolutions, branchTipId: branchTipId, sourceTipId: sourceTipId)
+        )
     }
 
     public func revert(versionId: String, expectedTipVersionId: String) async throws(ElevenLabs.Failure) -> JSON {

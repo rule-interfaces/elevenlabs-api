@@ -50,7 +50,7 @@ extension ElevenLabsContracts4.V1.Workspace.Members.UsageLimit {
 }
 
 extension ElevenLabsContracts4.V1.Workspace.Members.UsageLimit.Request {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Replace: Hashable, Sendable, JSON.Coded {
         public var usageLimit: Int64?
 

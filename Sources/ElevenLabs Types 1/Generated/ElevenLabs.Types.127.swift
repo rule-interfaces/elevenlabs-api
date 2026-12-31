@@ -17,7 +17,7 @@ extension ElevenLabs {
 }
 
 extension ElevenLabs {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct KnowledgeBaseFolderPathSegmentResponseModel: Hashable, Sendable, JSON.Coded {
         public var id: String
         public var name: String?

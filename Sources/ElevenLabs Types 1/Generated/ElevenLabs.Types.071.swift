@@ -2,7 +2,7 @@ public import JSON
 public import JSON_Macros
 
 extension ElevenLabs {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct AssetResponse: Hashable, Sendable, JSON.Coded {
         public var assetId: String
         public var name: String

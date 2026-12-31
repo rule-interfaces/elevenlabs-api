@@ -16,7 +16,7 @@ extension ElevenLabs {
 }
 
 extension ElevenLabs {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct WorkspaceAuditLogsPageResponse: Hashable, Sendable, JSON.Coded {
         public var entries: [ElevenLabs.WorkspaceAuditLogEntryResponse]
         public var hasMore: Bool

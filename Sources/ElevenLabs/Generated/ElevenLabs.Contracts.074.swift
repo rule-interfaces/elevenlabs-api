@@ -1,25 +1,29 @@
 public import ElevenLabs_Calls_1
-import ElevenLabs_Contracts_2
+public import ElevenLabs_Contracts_2
 import ElevenLabs_Contracts_6
-public import ElevenLabs_Types
-public import ElevenLabs_Types_3
+public import ElevenLabs_Types_1
+public import ElevenLabs_Types_5
 
-extension ElevenLabs.Path.V1.Convai.Tool {
-    public struct DependentAgents: Sendable {
+extension ElevenLabs.Path.V1.Convai.AnalysisItem {
+    public struct Attachments: Sendable {
         package let contract: ElevenLabsContracts.API
-        package let toolId: String
+        package let analysisItemId: String
     }
 }
 
-extension ElevenLabs.Path.V1.Convai.Tool {
-    public var dependentAgents: ElevenLabs.Path.V1.Convai.Tool.DependentAgents { .init(contract: contract, toolId: toolId) }
+extension ElevenLabs.Path.V1.Convai.AnalysisItem {
+    public var attachments: ElevenLabs.Path.V1.Convai.AnalysisItem.Attachments { .init(contract: contract, analysisItemId: analysisItemId) }
 }
 
-extension ElevenLabs.Path.V1.Convai.Tool.DependentAgents {
-    public func get(cursor: String? = nil, pageSize: Int64? = nil, includeBranches: Bool? = nil) async throws(ElevenLabs.Failure) -> ElevenLabs.GetToolDependentAgentsResponseModel {
-        try await self.contract.v1.convai.tools.dependentAgents.get(
-            toolId: self.toolId,
-            ElevenLabsContracts2.V1.Convai.Tools.DependentAgents.Request.GetQuery(cursor: cursor, pageSize: pageSize, includeBranches: includeBranches)
+extension ElevenLabs.Path.V1.Convai.AnalysisItem.Attachments {
+    public func update(
+        source: ElevenLabsContracts2.V1.Convai.AnalysisItems.Attachments.Request.Update.Source,
+        attach: [ElevenLabs.AnalysisItemAttachmentDestination]? = nil,
+        detach: [ElevenLabs.AnalysisItemAttachmentDestination]? = nil
+    ) async throws(ElevenLabs.Failure) -> ElevenLabs.UpdateAnalysisItemAttachmentsResponseModel {
+        try await self.contract.v1.convai.analysisItems.attachments.update(
+            analysisItemId: self.analysisItemId,
+            ElevenLabsContracts2.V1.Convai.AnalysisItems.Attachments.Request.Update(source: source, attach: attach, detach: detach)
         )
     }
 }

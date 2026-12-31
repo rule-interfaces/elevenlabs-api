@@ -1,31 +1,64 @@
 public import ElevenLabs_Calls_1
 public import ElevenLabs_Contracts_2
 import ElevenLabs_Contracts_6
-public import ElevenLabs_Types
+public import ElevenLabs_Types_1
+public import ElevenLabs_Types_5
 public import ElevenLabs_Types_6
-public import JSON
 
-extension ElevenLabs.Path.V1.Convai.McpServer {
-    public struct ToolApprovals: Sendable {
+extension ElevenLabs.Path.V1.Convai.McpServer.ToolConfigs {
+    public struct Item: Sendable {
         package let contract: ElevenLabsContracts.API
         package let mcpServerId: String
+        package let toolName: String
     }
 }
 
-extension ElevenLabs.Path.V1.Convai.McpServer {
-    public var toolApprovals: ElevenLabs.Path.V1.Convai.McpServer.ToolApprovals { .init(contract: contract, mcpServerId: mcpServerId) }
+extension ElevenLabs.Path.V1.Convai.McpServer.ToolConfigs {
+    public func callAsFunction(_ toolName: String) -> ElevenLabs.Path.V1.Convai.McpServer.ToolConfigs.Item { .init(contract: contract, mcpServerId: mcpServerId, toolName: toolName) }
 }
 
-extension ElevenLabs.Path.V1.Convai.McpServer.ToolApprovals {
-    public func create(
-        toolName: String,
-        toolDescription: String,
-        inputSchema: JSON? = nil,
-        approvalPolicy: ElevenLabsContracts2.V1.Convai.McpServers.ToolApprovals.Request.Create.ApprovalPolicy? = nil
+extension ElevenLabs.Path.V1.Convai.McpServer.ToolConfigs.Item {
+    public func get() async throws(ElevenLabs.Failure) -> ElevenLabs.MCPToolConfigOverrideOutput {
+        try await self.contract.v1.convai.mcpServers.toolConfigs.get(mcpServerId: self.mcpServerId, toolName: self.toolName)
+    }
+
+    public func update(
+        environment: String? = nil,
+        forcePreToolSpeech: Bool? = nil,
+        preToolSpeech: ElevenLabsContracts2.V1.Convai.McpServers.ToolConfigs.Request.Update.PreToolSpeech? = nil,
+        disableInterruptions: Bool? = nil,
+        interruptionMode: ElevenLabsContracts2.V1.Convai.McpServers.ToolConfigs.Request.Update.InterruptionMode? = nil,
+        toolCallSound: ElevenLabsContracts2.V1.Convai.McpServers.ToolConfigs.Request.Update.ToolCallSound? = nil,
+        toolCallSoundBehavior: ElevenLabsContracts2.V1.Convai.McpServers.ToolConfigs.Request.Update.ToolCallSoundBehavior? = nil,
+        executionMode: ElevenLabsContracts2.V1.Convai.McpServers.ToolConfigs.Request.Update.ExecutionMode? = nil,
+        largeResultHandling: ElevenLabs.LargeResultHandling? = nil,
+        responseTimeoutSecs: Int64? = nil,
+        assignments: [ElevenLabs.DynamicVariableAssignment]? = nil,
+        inputOverrides: [String: ElevenLabsContracts2.V1.Convai.McpServers.ToolConfigs.Request.Update.InputOverrides]? = nil,
+        responseMocks: [ElevenLabs.ToolResponseMockConfigInput]? = nil
     ) async throws(ElevenLabs.Failure) -> ElevenLabs.MCPServerResponseModel {
-        try await self.contract.v1.convai.mcpServers.toolApprovals.create(
+        try await self.contract.v1.convai.mcpServers.toolConfigs.update(
             mcpServerId: self.mcpServerId,
-            ElevenLabsContracts2.V1.Convai.McpServers.ToolApprovals.Request.Create(toolName: toolName, toolDescription: toolDescription, inputSchema: inputSchema, approvalPolicy: approvalPolicy)
+            toolName: self.toolName,
+            ElevenLabsContracts2.V1.Convai.McpServers.ToolConfigs.Request.UpdateQuery(environment: environment),
+            ElevenLabsContracts2.V1.Convai.McpServers.ToolConfigs.Request.Update(
+                forcePreToolSpeech: forcePreToolSpeech,
+                preToolSpeech: preToolSpeech,
+                disableInterruptions: disableInterruptions,
+                interruptionMode: interruptionMode,
+                toolCallSound: toolCallSound,
+                toolCallSoundBehavior: toolCallSoundBehavior,
+                executionMode: executionMode,
+                largeResultHandling: largeResultHandling,
+                responseTimeoutSecs: responseTimeoutSecs,
+                assignments: assignments,
+                inputOverrides: inputOverrides,
+                responseMocks: responseMocks
+            )
         )
+    }
+
+    public func delete() async throws(ElevenLabs.Failure) -> ElevenLabs.MCPServerResponseModel {
+        try await self.contract.v1.convai.mcpServers.toolConfigs.delete(mcpServerId: self.mcpServerId, toolName: self.toolName)
     }
 }

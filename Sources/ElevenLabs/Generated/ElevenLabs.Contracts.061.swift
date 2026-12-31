@@ -1,51 +1,29 @@
 public import ElevenLabs_Calls_1
 public import ElevenLabs_Contracts_2
 import ElevenLabs_Contracts_6
-public import ElevenLabs_Types
-public import JSON
+public import ElevenLabs_Types_3
+public import ElevenLabs_Types_5
 
-extension ElevenLabs.Path.V1.Convai {
-    public struct Documentation: Sendable {
+extension ElevenLabs.Path.V1.Convai.Documentation {
+    public struct RagIndex: Sendable {
         package let contract: ElevenLabsContracts.API
         package let documentationId: String
     }
 }
 
-extension ElevenLabs.Path.V1.Convai {
-    public func documentation(_ documentationId: String) -> ElevenLabs.Path.V1.Convai.Documentation { .init(contract: contract, documentationId: documentationId) }
+extension ElevenLabs.Path.V1.Convai.Documentation {
+    public var ragIndex: ElevenLabs.Path.V1.Convai.Documentation.RagIndex { .init(contract: contract, documentationId: documentationId) }
 }
 
-extension ElevenLabs.Path.V1.Convai.Documentation {
-    public func get(agentId: String? = nil) async throws(ElevenLabs.Failure) -> ElevenLabsContracts2.V1.Convai.KnowledgeBase.Reply.Get {
-        try await self.contract.v1.convai.knowledgeBase.get(documentationId: self.documentationId, ElevenLabsContracts2.V1.Convai.KnowledgeBase.Request.GetQuery(agentId: agentId))
+extension ElevenLabs.Path.V1.Convai.Documentation.RagIndex {
+    public func get() async throws(ElevenLabs.Failure) -> ElevenLabs.RAGDocumentIndexesResponseModel {
+        try await self.contract.v1.convai.knowledgeBase.ragIndex.get(documentationId: self.documentationId)
     }
 
-    public func update(
-        name: String? = nil,
-        content: String? = nil,
-        enableAutoSync: Bool? = nil,
-        autoRemove: Bool? = nil,
-        minimumFrequencyDays: Int64? = nil,
-        tightenOnly: Bool? = nil
-    ) async throws(ElevenLabs.Failure) -> ElevenLabsContracts2.V1.Convai.KnowledgeBase.Reply.Update {
-        try await self.contract.v1.convai.knowledgeBase.update(
+    public func create(model: ElevenLabsContracts2.V1.Convai.KnowledgeBase.RagIndex.Request.CreateDocumentationId.Model) async throws(ElevenLabs.Failure) -> ElevenLabs.RAGDocumentIndexResponseModel {
+        try await self.contract.v1.convai.knowledgeBase.ragIndex.create(
             documentationId: self.documentationId,
-            ElevenLabsContracts2.V1.Convai.KnowledgeBase.Request.Update(
-                name: name,
-                content: content,
-                enableAutoSync: enableAutoSync,
-                autoRemove: autoRemove,
-                minimumFrequencyDays: minimumFrequencyDays,
-                tightenOnly: tightenOnly
-            )
+            ElevenLabsContracts2.V1.Convai.KnowledgeBase.RagIndex.Request.CreateDocumentationId(model: model)
         )
-    }
-
-    public func delete(force: Bool? = nil) async throws(ElevenLabs.Failure) -> JSON {
-        try await self.contract.v1.convai.knowledgeBase.delete(documentationId: self.documentationId, ElevenLabsContracts2.V1.Convai.KnowledgeBase.Request.DeleteQuery(force: force))
-    }
-
-    public func refresh() async throws(ElevenLabs.Failure) -> ElevenLabsContracts2.V1.Convai.KnowledgeBase.Reply.Refresh {
-        try await self.contract.v1.convai.knowledgeBase.refresh(documentationId: self.documentationId)
     }
 }

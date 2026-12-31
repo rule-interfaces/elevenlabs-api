@@ -86,7 +86,7 @@ extension ElevenLabsContracts3.V1.SoundGeneration {
 }
 
 extension ElevenLabsContracts3.V1.SoundGeneration.Reply {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var characterCost: String?
 
         public init(characterCost: String? = nil) {

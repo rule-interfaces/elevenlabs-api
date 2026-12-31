@@ -14,7 +14,7 @@ extension ElevenLabs {
 }
 
 extension ElevenLabs {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct ExotelOutboundCallResponse: Hashable, Sendable, JSON.Coded {
         public var success: Bool
         public var message: String

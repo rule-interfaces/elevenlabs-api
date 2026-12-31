@@ -95,12 +95,12 @@ extension ElevenLabsContracts4.V1.SpeechToText.Transcripts.Reply.Get.AudioDurati
     public static var coder: ElevenLabs.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if true {
+                if json.isNumber {
                     do throws(JSON.Error) {
                         return .audioDurationSecs(try Double.coder.parse(json: json))
                     } catch {}
                 }
-                if true { return .any(try Double.coder.parse(json: json)) }
+                if json.isNumber { return .any(try Double.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in

@@ -1,4 +1,4 @@
-public import ElevenLabs_Contracts_1
+import ElevenLabs_Contracts_1
 import ElevenLabs_Contracts_6
 public import ElevenLabs_Types
 public import ElevenLabs_Types_1
@@ -29,10 +29,34 @@ extension ElevenLabs.Path.V1.Convai.Agents.Item {
     }
 
     public func update(
-        _ query: ElevenLabsContracts1.V1.Convai.Agents.Request.UpdateQuery,
-        _ request: ElevenLabsContracts1.V1.Convai.Agents.Request.Update
+        enableVersioningIfNotEnabled: Bool? = nil,
+        branchId: String? = nil,
+        includeProcedureGeneratedWorkflowElements: Bool? = nil,
+        conversationConfig: ElevenLabs.ConversationalConfigAPIModelInput? = nil,
+        platformSettings: ElevenLabs.AgentPlatformSettingsRequestModel? = nil,
+        workflow: ElevenLabs.AgentWorkflowRequestModel? = nil,
+        name: String? = nil,
+        tags: [String]? = nil,
+        versionDescription: String? = nil,
+        procedures: [String: ElevenLabs.ProcedureVersionRef]? = nil
     ) async throws(ElevenLabs.Failure) -> ElevenLabs.GetAgentResponseModel {
-        try await self.contract.v1.convai.agents.update(agentId: self.agentId, query, request)
+        try await self.contract.v1.convai.agents.update(
+            agentId: self.agentId,
+            ElevenLabsContracts1.V1.Convai.Agents.Request.UpdateQuery(
+                enableVersioningIfNotEnabled: enableVersioningIfNotEnabled,
+                branchId: branchId,
+                includeProcedureGeneratedWorkflowElements: includeProcedureGeneratedWorkflowElements
+            ),
+            ElevenLabsContracts1.V1.Convai.Agents.Request.Update(
+                conversationConfig: conversationConfig,
+                platformSettings: platformSettings,
+                workflow: workflow,
+                name: name,
+                tags: tags,
+                versionDescription: versionDescription,
+                procedures: procedures
+            )
+        )
     }
 
     public func delete(force: Bool? = nil) async throws(ElevenLabs.Failure) {

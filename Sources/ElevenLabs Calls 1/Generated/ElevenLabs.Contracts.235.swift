@@ -1,6 +1,5 @@
 public import ElevenLabs_Contracts_2
 import ElevenLabs_Contracts_6
-public import ElevenLabs_Types
 public import ElevenLabs_Types_3
 
 extension ElevenLabs.Path.V1.Convai.KnowledgeBase {
@@ -15,9 +14,14 @@ extension ElevenLabs.Path.V1.Convai.KnowledgeBase {
 
 extension ElevenLabs.Path.V1.Convai.KnowledgeBase.DependentAgents {
     public func create(
-        _ query: ElevenLabsContracts2.V1.Convai.KnowledgeBase.DependentAgents.Request.CreateQuery,
-        _ request: ElevenLabsContracts2.V1.Convai.KnowledgeBase.DependentAgents.Request.Create
+        documentIds: [String],
+        dependentType: ElevenLabsContracts2.V1.Convai.KnowledgeBase.DependentAgents.Request.CreateQuery.DependentType? = nil,
+        pageSize: Int64? = nil,
+        cursor: String? = nil
     ) async throws(ElevenLabs.Failure) -> ElevenLabs.GetKnowledgeBaseDependentAgentsResponseModel {
-        try await self.contract.v1.convai.knowledgeBase.dependentAgents.create(query, request)
+        try await self.contract.v1.convai.knowledgeBase.dependentAgents.create(
+            ElevenLabsContracts2.V1.Convai.KnowledgeBase.DependentAgents.Request.CreateQuery(dependentType: dependentType, pageSize: pageSize, cursor: cursor),
+            ElevenLabsContracts2.V1.Convai.KnowledgeBase.DependentAgents.Request.Create(documentIds: documentIds)
+        )
     }
 }

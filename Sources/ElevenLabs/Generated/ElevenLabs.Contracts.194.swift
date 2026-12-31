@@ -1,33 +1,55 @@
 public import ElevenLabs_Calls_1
 public import ElevenLabs_Contracts_5
-public import ElevenLabs_Types
+public import ElevenLabs_Types_1
 public import ElevenLabs_Types_2
+public import ElevenLabs_Types_3
 
-extension ElevenLabs.Path.V1.Reception.Agent.TransferRules {
-    public struct Item: Sendable {
+extension ElevenLabs.Path.V1.Reception {
+    public struct Holiday: Sendable {
         package let contract: ElevenLabsContracts.API
-        package let agentId: String
-        package let ruleId: String
+        package let holidayId: String
     }
 }
 
-extension ElevenLabs.Path.V1.Reception.Agent.TransferRules {
-    public func callAsFunction(_ ruleId: String) -> ElevenLabs.Path.V1.Reception.Agent.TransferRules.Item { .init(contract: contract, agentId: agentId, ruleId: ruleId) }
+extension ElevenLabs.Path.V1.Reception {
+    public func holiday(_ holidayId: String) -> ElevenLabs.Path.V1.Reception.Holiday { .init(contract: contract, holidayId: holidayId) }
 }
 
-extension ElevenLabs.Path.V1.Reception.Agent.TransferRules.Item {
+extension ElevenLabs.Path.V1.Reception.Holiday {
+    public func get(xiWorkspaceId: String) async throws(ElevenLabs.Failure) -> ElevenLabs.HolidayResponseModel {
+        try await self.contract.v1.reception.holidays.get(holidayId: self.holidayId, ElevenLabsContracts5.V1.Reception.Holidays.Request.GetHeaders(xiWorkspaceId: xiWorkspaceId))
+    }
+
     public func replace(
-        _ headers: ElevenLabsContracts5.V1.Reception.CustomerFacingAgents.TransferRules.Request.ReplaceHeaders,
-        _ request: ElevenLabsContracts5.V1.Reception.CustomerFacingAgents.TransferRules.Request.Replace
-    ) async throws(ElevenLabs.Failure) -> ElevenLabs.ReceptionTransferRule {
-        try await self.contract.v1.reception.customerFacingAgents.transferRules.replace(agentId: self.agentId, ruleId: self.ruleId, headers, request)
+        xiWorkspaceId: String,
+        name: String? = nil,
+        startDate: ElevenLabs.DateModel? = nil,
+        endDate: ElevenLabs.DateModel? = nil,
+        holidayType: ElevenLabsContracts5.V1.Reception.Holidays.Request.Replace.HolidayType? = nil,
+        overrideHours: [ElevenLabs.TimeRangeModel]? = nil,
+        timeOffType: ElevenLabsContracts5.V1.Reception.Holidays.Request.Replace.TimeOffType? = nil,
+        resourceId: String? = nil,
+        locationId: String? = nil,
+        reason: String? = nil
+    ) async throws(ElevenLabs.Failure) -> ElevenLabs.HolidayResponseModel {
+        try await self.contract.v1.reception.holidays.replace(
+            holidayId: self.holidayId,
+            ElevenLabsContracts5.V1.Reception.Holidays.Request.ReplaceHeaders(xiWorkspaceId: xiWorkspaceId),
+            ElevenLabsContracts5.V1.Reception.Holidays.Request.Replace(
+                name: name,
+                startDate: startDate,
+                endDate: endDate,
+                holidayType: holidayType,
+                overrideHours: overrideHours,
+                timeOffType: timeOffType,
+                resourceId: resourceId,
+                locationId: locationId,
+                reason: reason
+            )
+        )
     }
 
     public func delete(xiWorkspaceId: String) async throws(ElevenLabs.Failure) -> [String: String] {
-        try await self.contract.v1.reception.customerFacingAgents.transferRules.delete(
-            agentId: self.agentId,
-            ruleId: self.ruleId,
-            ElevenLabsContracts5.V1.Reception.CustomerFacingAgents.TransferRules.Request.DeleteHeaders(xiWorkspaceId: xiWorkspaceId)
-        )
+        try await self.contract.v1.reception.holidays.delete(holidayId: self.holidayId, ElevenLabsContracts5.V1.Reception.Holidays.Request.DeleteHeaders(xiWorkspaceId: xiWorkspaceId))
     }
 }

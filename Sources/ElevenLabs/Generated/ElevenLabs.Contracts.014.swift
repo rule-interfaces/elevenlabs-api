@@ -1,40 +1,38 @@
 public import ElevenLabs_Calls_1
-import ElevenLabs_Contracts_2
+public import ElevenLabs_Contracts_2
 import ElevenLabs_Contracts_6
-public import ElevenLabs_Types
-public import ElevenLabs_Types_1
-public import JSON
+public import ElevenLabs_Types_6
 
-extension ElevenLabs.Path.V1.Convai.WhatsappAccounts {
-    public struct Item: Sendable {
+extension ElevenLabs.Path.V1.Convai.OutboundCampaigns {
+    public struct Campaigns: Sendable {
         package let contract: ElevenLabsContracts.API
-        package let phoneNumberId: String
     }
 }
 
-extension ElevenLabs.Path.V1.Convai.WhatsappAccounts {
-    public func callAsFunction(_ phoneNumberId: String) -> ElevenLabs.Path.V1.Convai.WhatsappAccounts.Item { .init(contract: contract, phoneNumberId: phoneNumberId) }
+extension ElevenLabs.Path.V1.Convai.OutboundCampaigns {
+    public var campaigns: ElevenLabs.Path.V1.Convai.OutboundCampaigns.Campaigns { .init(contract: contract) }
 }
 
-extension ElevenLabs.Path.V1.Convai.WhatsappAccounts.Item {
-    public func get() async throws(ElevenLabs.Failure) -> ElevenLabs.GetWhatsAppAccountResponse { try await self.contract.v1.convai.whatsappAccounts.get(phoneNumberId: self.phoneNumberId) }
-
-    public func update(
-        assignedAgentId: String? = nil,
-        enableMessaging: Bool? = nil,
-        enableAudioMessageResponse: Bool? = nil,
-        enableTypingIndicator: Bool? = nil
-    ) async throws(ElevenLabs.Failure) -> JSON {
-        try await self.contract.v1.convai.whatsappAccounts.update(
-            phoneNumberId: self.phoneNumberId,
-            ElevenLabsContracts2.V1.Convai.WhatsappAccounts.Request.Update(
-                assignedAgentId: assignedAgentId,
-                enableMessaging: enableMessaging,
-                enableAudioMessageResponse: enableAudioMessageResponse,
-                enableTypingIndicator: enableTypingIndicator
+extension ElevenLabs.Path.V1.Convai.OutboundCampaigns.Campaigns {
+    public func list(
+        pageSize: Int64? = nil,
+        status: [ElevenLabsContracts2.V1.Convai.OutboundCampaigns.Campaigns.Request.ListQuery.Status]? = nil,
+        agentId: String? = nil,
+        channel: ElevenLabsContracts2.V1.Convai.OutboundCampaigns.Campaigns.Request.ListQuery.Channel? = nil,
+        mode: ElevenLabsContracts2.V1.Convai.OutboundCampaigns.Campaigns.Request.ListQuery.Mode? = nil,
+        search: String? = nil,
+        cursor: String? = nil
+    ) async throws(ElevenLabs.Failure) -> ElevenLabs.CampaignPageResponse {
+        try await self.contract.v1.convai.outboundCampaigns.campaigns.list(
+            ElevenLabsContracts2.V1.Convai.OutboundCampaigns.Campaigns.Request.ListQuery(
+                pageSize: pageSize,
+                status: status,
+                agentId: agentId,
+                channel: channel,
+                mode: mode,
+                search: search,
+                cursor: cursor
             )
         )
     }
-
-    public func delete() async throws(ElevenLabs.Failure) -> JSON { try await self.contract.v1.convai.whatsappAccounts.delete(phoneNumberId: self.phoneNumberId) }
 }

@@ -1,25 +1,18 @@
 public import ElevenLabs_Calls_1
-public import ElevenLabs_Contracts_2
+import ElevenLabs_Contracts_2
 import ElevenLabs_Contracts_6
-public import ElevenLabs_Types
-public import ElevenLabs_Types_6
 
-extension ElevenLabs.Path.V1.Convai.McpServer {
-    public struct ToolConfigs: Sendable {
+extension ElevenLabs.Path.V1.Convai {
+    public struct Environment: Sendable {
         package let contract: ElevenLabsContracts.API
-        package let mcpServerId: String
+        package let environment: String
     }
 }
 
-extension ElevenLabs.Path.V1.Convai.McpServer {
-    public var toolConfigs: ElevenLabs.Path.V1.Convai.McpServer.ToolConfigs { .init(contract: contract, mcpServerId: mcpServerId) }
+extension ElevenLabs.Path.V1.Convai {
+    public func environment(_ environment: String) -> ElevenLabs.Path.V1.Convai.Environment { .init(contract: contract, environment: environment) }
 }
 
-extension ElevenLabs.Path.V1.Convai.McpServer.ToolConfigs {
-    public func create(
-        _ query: ElevenLabsContracts2.V1.Convai.McpServers.ToolConfigs.Request.CreateQuery,
-        _ request: ElevenLabsContracts2.V1.Convai.McpServers.ToolConfigs.Request.Create
-    ) async throws(ElevenLabs.Failure) -> ElevenLabs.MCPServerResponseModel {
-        try await self.contract.v1.convai.mcpServers.toolConfigs.create(mcpServerId: self.mcpServerId, query, request)
-    }
+extension ElevenLabs.Path.V1.Convai.Environment {
+    public func delete() async throws(ElevenLabs.Failure) { try await self.contract.v1.convai.environments.delete(environment: self.environment) }
 }

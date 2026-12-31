@@ -2,7 +2,7 @@ public import JSON
 public import JSON_Macros
 
 extension ElevenLabs {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct EffectsSpecOutput: Hashable, Sendable, JSON.Coded {
         public var distance: Double
         public var sendLevel: Double

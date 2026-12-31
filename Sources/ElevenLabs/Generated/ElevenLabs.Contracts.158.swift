@@ -1,27 +1,19 @@
 public import ElevenLabs_Calls_1
-public import ElevenLabs_Contracts_5
-public import ElevenLabs_Types
-public import ElevenLabs_Types_5
+import ElevenLabs_Contracts_5
+public import ElevenLabs_Types_3
 
-extension ElevenLabs.Path.V1.Reception.Reseller {
-    public struct WelcomeEmail: Sendable {
+extension ElevenLabs.Path.V1.Reception.Reseller.Billing {
+    public struct Invoices: Sendable {
         package let contract: ElevenLabsContracts.API
     }
 }
 
-extension ElevenLabs.Path.V1.Reception.Reseller {
-    public var welcomeEmail: ElevenLabs.Path.V1.Reception.Reseller.WelcomeEmail { .init(contract: contract) }
+extension ElevenLabs.Path.V1.Reception.Reseller.Billing {
+    public var invoices: ElevenLabs.Path.V1.Reception.Reseller.Billing.Invoices { .init(contract: contract) }
 }
 
-extension ElevenLabs.Path.V1.Reception.Reseller.WelcomeEmail {
-    public func get(language: ElevenLabsContracts5.V1.Reception.Reseller.WelcomeEmail.Request.GetQuery.Language? = nil) async throws(ElevenLabs.Failure) -> ElevenLabs.ResellerWelcomeEmailResponse {
-        try await self.contract.v1.reception.reseller.welcomeEmail.get(ElevenLabsContracts5.V1.Reception.Reseller.WelcomeEmail.Request.GetQuery(language: language))
-    }
-
-    public func replace(
-        _ query: ElevenLabsContracts5.V1.Reception.Reseller.WelcomeEmail.Request.ReplaceQuery,
-        _ request: ElevenLabsContracts5.V1.Reception.Reseller.WelcomeEmail.Request.Replace
-    ) async throws(ElevenLabs.Failure) -> ElevenLabs.ResellerWelcomeEmailResponse {
-        try await self.contract.v1.reception.reseller.welcomeEmail.replace(query, request)
+extension ElevenLabs.Path.V1.Reception.Reseller.Billing.Invoices {
+    public func list(cursor: String? = nil, pageSize: Int64? = nil) async throws(ElevenLabs.Failure) -> ElevenLabs.ResellerInvoicesResponse {
+        try await self.contract.v1.reception.reseller.billing.invoices.list(ElevenLabsContracts5.V1.Reception.Reseller.Billing.Invoices.Request.ListQuery(cursor: cursor, pageSize: pageSize))
     }
 }

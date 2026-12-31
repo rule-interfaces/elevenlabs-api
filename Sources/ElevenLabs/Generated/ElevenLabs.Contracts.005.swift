@@ -1,25 +1,48 @@
 public import ElevenLabs_Calls_1
-public import ElevenLabs_Contracts_2
+import ElevenLabs_Contracts_2
 import ElevenLabs_Contracts_6
-public import ElevenLabs_Types
-public import ElevenLabs_Types_3
+public import ElevenLabs_Types_1
+public import ElevenLabs_Types_5
+public import ElevenLabs_Types_6
 
-extension ElevenLabs.Path.V1.Convai.Settings {
-    public struct Dashboard: Sendable {
+extension ElevenLabs.Path.V1.Convai.BatchCalling {
+    public struct Submit: Sendable {
         package let contract: ElevenLabsContracts.API
     }
 }
 
-extension ElevenLabs.Path.V1.Convai.Settings {
-    public var dashboard: ElevenLabs.Path.V1.Convai.Settings.Dashboard { .init(contract: contract) }
+extension ElevenLabs.Path.V1.Convai.BatchCalling {
+    public var submit: ElevenLabs.Path.V1.Convai.BatchCalling.Submit { .init(contract: contract) }
 }
 
-extension ElevenLabs.Path.V1.Convai.Settings.Dashboard {
-    public func get() async throws(ElevenLabs.Failure) -> ElevenLabs.GetConvAIDashboardSettingsResponseModel { try await self.contract.v1.convai.settings.dashboard.get() }
-
-    public func update(
-        charts: [ElevenLabsContracts2.V1.Convai.Settings.Dashboard.Request.Update.Charts]? = nil
-    ) async throws(ElevenLabs.Failure) -> ElevenLabs.GetConvAIDashboardSettingsResponseModel {
-        try await self.contract.v1.convai.settings.dashboard.update(ElevenLabsContracts2.V1.Convai.Settings.Dashboard.Request.Update(charts: charts))
+extension ElevenLabs.Path.V1.Convai.BatchCalling.Submit {
+    public func create(
+        callName: String,
+        agentId: String,
+        recipients: [ElevenLabs.OutboundCallRecipient],
+        scheduledTimeUnix: Int64? = nil,
+        agentPhoneNumberId: String? = nil,
+        whatsappParams: ElevenLabs.BatchCallWhatsAppParams? = nil,
+        timezone: String? = nil,
+        branchId: String? = nil,
+        environment: String? = nil,
+        telephonyCallConfig: ElevenLabs.TelephonyCallConfigInput? = nil,
+        targetConcurrencyLimit: Int64? = nil
+    ) async throws(ElevenLabs.Failure) -> ElevenLabs.BatchCallResponse {
+        try await self.contract.v1.convai.batchCalling.submit.create(
+            ElevenLabsContracts2.V1.Convai.BatchCalling.Submit.Request.Create(
+                callName: callName,
+                agentId: agentId,
+                recipients: recipients,
+                scheduledTimeUnix: scheduledTimeUnix,
+                agentPhoneNumberId: agentPhoneNumberId,
+                whatsappParams: whatsappParams,
+                timezone: timezone,
+                branchId: branchId,
+                environment: environment,
+                telephonyCallConfig: telephonyCallConfig,
+                targetConcurrencyLimit: targetConcurrencyLimit
+            )
+        )
     }
 }

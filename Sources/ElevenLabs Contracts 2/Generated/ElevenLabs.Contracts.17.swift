@@ -53,7 +53,7 @@ extension ElevenLabsContracts2.V1.Convai.KnowledgeBase.ChunkingOverride {
 }
 
 extension ElevenLabsContracts2.V1.Convai.KnowledgeBase.ChunkingOverride.Request {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Update: Hashable, Sendable, JSON.Coded {
         public var chunkingOverride: ElevenLabs.ChunkingOverrideRequestModel?
 

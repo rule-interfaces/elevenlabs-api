@@ -82,7 +82,7 @@ extension ElevenLabsContracts1.V1.Convai.Conversations.Messages {
 }
 
 extension ElevenLabsContracts1.V1.Convai.Conversations.Messages.Reply {
-    public struct CallAsFunctionHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CallAsFunctionHeaders: Hashable, HTTP.Header.Record {
         public var location: String?
 
         public init(location: String? = nil) {

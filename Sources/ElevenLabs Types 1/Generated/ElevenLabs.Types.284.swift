@@ -2,7 +2,7 @@ public import JSON
 public import JSON_Macros
 
 extension ElevenLabs {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct ConversationHistoryMultivoiceMessagePartModel: Hashable, Sendable, JSON.Coded {
         public var text: String
         public var voiceLabel: String?

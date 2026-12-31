@@ -49,7 +49,7 @@ extension ElevenLabsContracts4.V1.PronunciationDictionaries.Download {
 }
 
 extension ElevenLabsContracts4.V1.PronunciationDictionaries.Download.Reply {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var contentDisposition: String?
 
         public init(contentDisposition: String? = nil) {

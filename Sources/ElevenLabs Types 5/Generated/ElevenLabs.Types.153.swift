@@ -5,7 +5,7 @@ public import JSON
 public import JSON_Macros
 
 extension ElevenLabs {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct WorkflowPhoneNumberNodeModelOutput: Hashable, Sendable, JSON.Coded {
         public var customSipHeaders: [ElevenLabs.WorkflowPhoneNumberNodeModelOutput.CustomSipHeaders]
         public var transferDestination: ElevenLabs.WorkflowPhoneNumberNodeModelOutput.TransferDestination

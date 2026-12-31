@@ -2,7 +2,7 @@ public import JSON
 public import JSON_Macros
 
 extension ElevenLabs {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct AudioEffectsBackgroundNoiseResponseModel: Hashable, Sendable, JSON.Coded {
         public var backgroundNoiseId: String
         public var name: String

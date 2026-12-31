@@ -1,28 +1,23 @@
 public import ElevenLabs_Calls_1
 import ElevenLabs_Contracts_2
 import ElevenLabs_Contracts_6
-public import ElevenLabs_Types
-public import ElevenLabs_Types_2
+public import ElevenLabs_Types_1
 public import ElevenLabs_Types_3
 
-extension ElevenLabs.Path.V1.Convai.OutboundCampaigns.Campaign {
-    public struct Lead: Sendable {
+extension ElevenLabs.Path.V1.Convai {
+    public struct Environments: Sendable {
         package let contract: ElevenLabsContracts.API
-        package let campaignId: String
-        package let leadId: String
     }
 }
 
-extension ElevenLabs.Path.V1.Convai.OutboundCampaigns.Campaign {
-    public func lead(_ leadId: String) -> ElevenLabs.Path.V1.Convai.OutboundCampaigns.Campaign.Lead { .init(contract: contract, campaignId: campaignId, leadId: leadId) }
+extension ElevenLabs.Path.V1.Convai {
+    public var environments: ElevenLabs.Path.V1.Convai.Environments { .init(contract: contract) }
 }
 
-extension ElevenLabs.Path.V1.Convai.OutboundCampaigns.Campaign.Lead {
-    public func get() async throws(ElevenLabs.Failure) -> ElevenLabs.LeadDetailResponse {
-        try await self.contract.v1.convai.outboundCampaigns.campaigns.leads.get(campaignId: self.campaignId, leadId: self.leadId)
-    }
+extension ElevenLabs.Path.V1.Convai.Environments {
+    public func list() async throws(ElevenLabs.Failure) -> ElevenLabs.EnvironmentsListResponse { try await self.contract.v1.convai.environments.list() }
 
-    public func delete() async throws(ElevenLabs.Failure) -> ElevenLabs.SuppressLeadResponse {
-        try await self.contract.v1.convai.outboundCampaigns.campaigns.leads.delete(campaignId: self.campaignId, leadId: self.leadId)
+    public func create(name: String) async throws(ElevenLabs.Failure) -> ElevenLabs.EnvironmentResponse {
+        try await self.contract.v1.convai.environments.create(ElevenLabsContracts2.V1.Convai.Environments.Request.Create(name: name))
     }
 }

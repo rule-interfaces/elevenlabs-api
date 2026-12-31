@@ -320,7 +320,7 @@ extension ElevenLabsContracts1.V1.Convai.Conversations {
 }
 
 extension ElevenLabsContracts1.V1.Convai.Conversations.Reply {
-    public struct StopHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct StopHeaders: Hashable, HTTP.Header.Record {
         public var location: String?
 
         public init(location: String? = nil) {

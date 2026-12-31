@@ -50,7 +50,7 @@ extension ElevenLabsContracts1.V1.Convai.Conversations.Turns.Events {
 }
 
 extension ElevenLabsContracts1.V1.Convai.Conversations.Turns.Events.Request {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var lastEventId: String?
 
         public init(lastEventId: String? = nil) {

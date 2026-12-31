@@ -1,26 +1,50 @@
 public import ElevenLabs_Calls_1
-import ElevenLabs_Contracts_1
+public import ElevenLabs_Contracts_2
 import ElevenLabs_Contracts_6
-public import ElevenLabs_Types
-public import ElevenLabs_Types_1
+public import JSON
 
 extension ElevenLabs.Path.V1.Convai {
-    public struct Tag: Sendable {
+    public struct Documentation: Sendable {
         package let contract: ElevenLabsContracts.API
-        package let tagId: String
+        package let documentationId: String
     }
 }
 
 extension ElevenLabs.Path.V1.Convai {
-    public func tag(_ tagId: String) -> ElevenLabs.Path.V1.Convai.Tag { .init(contract: contract, tagId: tagId) }
+    public func documentation(_ documentationId: String) -> ElevenLabs.Path.V1.Convai.Documentation { .init(contract: contract, documentationId: documentationId) }
 }
 
-extension ElevenLabs.Path.V1.Convai.Tag {
-    public func get() async throws(ElevenLabs.Failure) -> ElevenLabs.ConversationTagResponseModel { try await self.contract.v1.convai.tags.get(tagId: self.tagId) }
-
-    public func update(title: String? = nil, description: String? = nil) async throws(ElevenLabs.Failure) -> ElevenLabs.ConversationTagResponseModel {
-        try await self.contract.v1.convai.tags.update(tagId: self.tagId, ElevenLabsContracts1.V1.Convai.Tags.Request.Update(title: title, description: description))
+extension ElevenLabs.Path.V1.Convai.Documentation {
+    public func get(agentId: String? = nil) async throws(ElevenLabs.Failure) -> ElevenLabsContracts2.V1.Convai.KnowledgeBase.Reply.Get {
+        try await self.contract.v1.convai.knowledgeBase.get(documentationId: self.documentationId, ElevenLabsContracts2.V1.Convai.KnowledgeBase.Request.GetQuery(agentId: agentId))
     }
 
-    public func delete() async throws(ElevenLabs.Failure) { try await self.contract.v1.convai.tags.delete(tagId: self.tagId) }
+    public func update(
+        name: String? = nil,
+        content: String? = nil,
+        enableAutoSync: Bool? = nil,
+        autoRemove: Bool? = nil,
+        minimumFrequencyDays: Int64? = nil,
+        tightenOnly: Bool? = nil
+    ) async throws(ElevenLabs.Failure) -> ElevenLabsContracts2.V1.Convai.KnowledgeBase.Reply.Update {
+        try await self.contract.v1.convai.knowledgeBase.update(
+            documentationId: self.documentationId,
+            ElevenLabsContracts2.V1.Convai.KnowledgeBase.Request.Update(
+                name: name,
+                content: content,
+                enableAutoSync: enableAutoSync,
+                autoRemove: autoRemove,
+                minimumFrequencyDays: minimumFrequencyDays,
+                tightenOnly: tightenOnly
+            )
+        )
+    }
+
+    public func delete(force: Bool? = nil) async throws(ElevenLabs.Failure) -> JSON {
+        try await self.contract.v1.convai.knowledgeBase.delete(documentationId: self.documentationId, ElevenLabsContracts2.V1.Convai.KnowledgeBase.Request.DeleteQuery(force: force))
+    }
+
+    public func refresh() async throws(ElevenLabs.Failure) -> ElevenLabsContracts2.V1.Convai.KnowledgeBase.Reply.Refresh {
+        try await self.contract.v1.convai.knowledgeBase.refresh(documentationId: self.documentationId)
+    }
 }

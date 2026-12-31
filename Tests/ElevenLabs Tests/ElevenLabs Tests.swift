@@ -34,7 +34,7 @@
         @Test
         func `speech sends a whole request, with the key`() async throws {
             let request = try await Self.sent { elevenLabs in
-                _ = try await elevenLabs.v1.textToSpeech("voice").convert(.init(), .init(text: "Hello"))
+                _ = try await elevenLabs.v1.textToSpeech("voice").convert(text: "Hello")
             }
 
             #expect(request.method == .post)

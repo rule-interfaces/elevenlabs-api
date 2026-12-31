@@ -1,43 +1,33 @@
 public import ElevenLabs_Calls_1
-public import ElevenLabs_Contracts_2
+import ElevenLabs_Contracts_2
 import ElevenLabs_Contracts_6
-public import ElevenLabs_Types
+public import ElevenLabs_Types_2
 public import ElevenLabs_Types_5
 
 extension ElevenLabs.Path.V1.Convai {
-    public struct AnalysisItems: Sendable {
+    public struct Secrets: Sendable {
         package let contract: ElevenLabsContracts.API
     }
 }
 
 extension ElevenLabs.Path.V1.Convai {
-    public var analysisItems: ElevenLabs.Path.V1.Convai.AnalysisItems { .init(contract: contract) }
+    public var secrets: ElevenLabs.Path.V1.Convai.Secrets { .init(contract: contract) }
 }
 
-extension ElevenLabs.Path.V1.Convai.AnalysisItems {
+extension ElevenLabs.Path.V1.Convai.Secrets {
     public func list(
-        search: String? = nil,
         pageSize: Int64? = nil,
-        kind: ElevenLabsContracts2.V1.Convai.AnalysisItems.Request.ListQuery.Kind? = nil,
-        analysisItemIds: [String]? = nil,
-        createdByUserId: String? = nil,
-        sortDirection: ElevenLabsContracts2.V1.Convai.AnalysisItems.Request.ListQuery.SortDirection? = nil,
+        dependencyLimit: Int64? = nil,
+        search: String? = nil,
+        includeDependencies: Bool? = nil,
         cursor: String? = nil
-    ) async throws(ElevenLabs.Failure) -> ElevenLabs.AnalysisItemsResponseModel {
-        try await self.contract.v1.convai.analysisItems.list(
-            ElevenLabsContracts2.V1.Convai.AnalysisItems.Request.ListQuery(
-                search: search,
-                pageSize: pageSize,
-                kind: kind,
-                analysisItemIds: analysisItemIds,
-                createdByUserId: createdByUserId,
-                sortDirection: sortDirection,
-                cursor: cursor
-            )
+    ) async throws(ElevenLabs.Failure) -> ElevenLabs.GetWorkspaceSecretsResponseModel {
+        try await self.contract.v1.convai.secrets.list(
+            ElevenLabsContracts2.V1.Convai.Secrets.Request.ListQuery(pageSize: pageSize, dependencyLimit: dependencyLimit, search: search, includeDependencies: includeDependencies, cursor: cursor)
         )
     }
 
-    public func create(_ request: ElevenLabsContracts2.V1.Convai.AnalysisItems.Request.CreateBody) async throws(ElevenLabs.Failure) -> ElevenLabs.AnalysisItemResponseModel {
-        try await self.contract.v1.convai.analysisItems.create(request)
+    public func create(name: String, value: String) async throws(ElevenLabs.Failure) -> ElevenLabs.PostWorkspaceSecretResponseModel {
+        try await self.contract.v1.convai.secrets.create(ElevenLabsContracts2.V1.Convai.Secrets.Request.Create(name: name, value: value))
     }
 }

@@ -1,6 +1,5 @@
 public import ElevenLabs_Contracts_2
 import ElevenLabs_Contracts_6
-public import ElevenLabs_Types
 
 extension ElevenLabs.Path.V1.Convai.KnowledgeBase {
     public struct BulkDelete: Sendable {

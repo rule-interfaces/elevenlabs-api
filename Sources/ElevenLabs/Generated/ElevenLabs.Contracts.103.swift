@@ -1,32 +1,81 @@
+public import Byte
 public import ElevenLabs_Calls_1
-import ElevenLabs_Contracts_4
-public import ElevenLabs_Types
-public import ElevenLabs_Types_2
-public import ElevenLabs_Types_4
+public import ElevenLabs_Contracts_4
+public import HTTP
+public import HTTP_Router
+public import HTTP_Router_Multipart
+public import HTTP_Router_Reply
 
-extension ElevenLabs.Path.V1.Support {
-    public struct Policy: Sendable {
+extension ElevenLabs.Path.V1.Music {
+    public struct VideoToMusic: Sendable {
         package let contract: ElevenLabsContracts.API
-        package let policyId: String
     }
 }
 
-extension ElevenLabs.Path.V1.Support {
-    public func policy(_ policyId: String) -> ElevenLabs.Path.V1.Support.Policy { .init(contract: contract, policyId: policyId) }
+extension ElevenLabs.Path.V1.Music {
+    public var videoToMusic: ElevenLabs.Path.V1.Music.VideoToMusic { .init(contract: contract) }
 }
 
-extension ElevenLabs.Path.V1.Support.Policy {
-    public func get() async throws(ElevenLabs.Failure) -> ElevenLabs.TicketSLAPolicyResponse { try await self.contract.v1.support.slaPolicies.get(policyId: self.policyId) }
-
-    public func update(
-        name: String? = nil,
+extension ElevenLabs.Path.V1.Music.VideoToMusic {
+    public func create(
+        outputFormat: ElevenLabsContracts4.V1.Music.VideoToMusic.Request.CreateQuery.OutputFormat? = nil,
+        enableLogging: Bool? = nil,
+        videos: [HTTP.Body.Multipart.File] = [],
         description: String? = nil,
-        targets: [ElevenLabs.TicketSLAPolicyTargetInput]? = nil,
-        archived: Bool? = nil
-    ) async throws(ElevenLabs.Failure) -> ElevenLabs.TicketSLAPolicyResponse {
-        try await self.contract.v1.support.slaPolicies.update(
-            policyId: self.policyId,
-            ElevenLabsContracts4.V1.Support.SlaPolicies.Request.Update(name: name, description: description, targets: targets, archived: archived)
+        tags: [String]? = nil,
+        modelId: ElevenLabsContracts4.V1.Music.VideoToMusic.Request.Create.Values.ModelId? = nil,
+        addSfx: Bool? = nil,
+        separateTracks: Bool? = nil,
+        useAudioAsReference: Bool? = nil,
+        finetuneId: String? = nil,
+        finetuneStrength: Double? = nil,
+        signWithC2pa: Bool? = nil
+    ) async throws(ElevenLabs.Failure) -> [Byte] {
+        try await self.contract.v1.music.videoToMusic.create(
+            ElevenLabsContracts4.V1.Music.VideoToMusic.Request.CreateQuery(outputFormat: outputFormat, enableLogging: enableLogging),
+            ElevenLabsContracts4.V1.Music.VideoToMusic.Request.Create(
+                videos: videos,
+                description: description,
+                tags: tags,
+                modelId: modelId,
+                addSfx: addSfx,
+                separateTracks: separateTracks,
+                useAudioAsReference: useAudioAsReference,
+                finetuneId: finetuneId,
+                finetuneStrength: finetuneStrength,
+                signWithC2pa: signWithC2pa
+            )
+        ).body
+    }
+
+    public func createReply(
+        outputFormat: ElevenLabsContracts4.V1.Music.VideoToMusic.Request.CreateQuery.OutputFormat? = nil,
+        enableLogging: Bool? = nil,
+        videos: [HTTP.Body.Multipart.File] = [],
+        description: String? = nil,
+        tags: [String]? = nil,
+        modelId: ElevenLabsContracts4.V1.Music.VideoToMusic.Request.Create.Values.ModelId? = nil,
+        addSfx: Bool? = nil,
+        separateTracks: Bool? = nil,
+        useAudioAsReference: Bool? = nil,
+        finetuneId: String? = nil,
+        finetuneStrength: Double? = nil,
+        signWithC2pa: Bool? = nil
+    ) async throws(ElevenLabs.Failure) -> HTTP.Reply.Message<ElevenLabsContracts4.V1.Music.VideoToMusic.Reply.CreateHeaders, [Byte]> {
+        try await self.contract.v1.music.videoToMusic.create(
+            ElevenLabsContracts4.V1.Music.VideoToMusic.Request.CreateQuery(outputFormat: outputFormat, enableLogging: enableLogging),
+            ElevenLabsContracts4.V1.Music.VideoToMusic.Request.Create(
+                videos: videos,
+                description: description,
+                tags: tags,
+                modelId: modelId,
+                addSfx: addSfx,
+                separateTracks: separateTracks,
+                useAudioAsReference: useAudioAsReference,
+                finetuneId: finetuneId,
+                finetuneStrength: finetuneStrength,
+                signWithC2pa: signWithC2pa
+            )
         )
     }
 }

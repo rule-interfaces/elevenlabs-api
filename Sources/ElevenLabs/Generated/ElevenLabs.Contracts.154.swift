@@ -1,22 +1,27 @@
 public import ElevenLabs_Calls_1
-import ElevenLabs_Contracts_5
-public import ElevenLabs_Types
-public import ElevenLabs_Types_5
+public import ElevenLabs_Contracts_5
+public import ElevenLabs_Types_2
 
-extension ElevenLabs.Path.V1.Reception.Reseller.Workspaces {
-    public struct Usage: Sendable {
+extension ElevenLabs.Path.V1.Reception.Reseller {
+    public struct EmailBranding: Sendable {
         package let contract: ElevenLabsContracts.API
     }
 }
 
-extension ElevenLabs.Path.V1.Reception.Reseller.Workspaces {
-    public var usage: ElevenLabs.Path.V1.Reception.Reseller.Workspaces.Usage { .init(contract: contract) }
+extension ElevenLabs.Path.V1.Reception.Reseller {
+    public var emailBranding: ElevenLabs.Path.V1.Reception.Reseller.EmailBranding { .init(contract: contract) }
 }
 
-extension ElevenLabs.Path.V1.Reception.Reseller.Workspaces.Usage {
-    public func list(startUnix: Int64, endUnix: Int64, cursor: String? = nil, pageSize: Int64? = nil) async throws(ElevenLabs.Failure) -> ElevenLabs.ResellerWorkspacesUsageResponse {
-        try await self.contract.v1.reception.reseller.workspaces.usage.list(
-            ElevenLabsContracts5.V1.Reception.Reseller.Workspaces.Usage.Request.ListQuery(startUnix: startUnix, endUnix: endUnix, cursor: cursor, pageSize: pageSize)
+extension ElevenLabs.Path.V1.Reception.Reseller.EmailBranding {
+    public func get() async throws(ElevenLabs.Failure) -> ElevenLabs.ResellerEmailBranding { try await self.contract.v1.reception.reseller.emailBranding.get() }
+
+    public func replace(
+        brandColor: String? = nil,
+        buttonTextColor: String? = nil,
+        language: ElevenLabsContracts5.V1.Reception.Reseller.EmailBranding.Request.Replace.Language? = nil
+    ) async throws(ElevenLabs.Failure) -> ElevenLabs.ResellerEmailBranding {
+        try await self.contract.v1.reception.reseller.emailBranding.replace(
+            ElevenLabsContracts5.V1.Reception.Reseller.EmailBranding.Request.Replace(brandColor: brandColor, buttonTextColor: buttonTextColor, language: language)
         )
     }
 }

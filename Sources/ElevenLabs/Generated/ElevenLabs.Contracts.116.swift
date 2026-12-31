@@ -1,33 +1,25 @@
-public import Coder
 public import ElevenLabs_Calls_1
-public import ElevenLabs_Contracts_4
-public import ElevenLabs_Types
-public import ElevenLabs_Types_1
-public import ElevenLabs_Types_3
-public import IETF_RFC_3339
+import ElevenLabs_Contracts_4
+public import ElevenLabs_Types_2
+public import ElevenLabs_Types_5
 
 extension ElevenLabs.Path.V1.Productions {
-    public struct Orders: Sendable {
+    public struct Order: Sendable {
         package let contract: ElevenLabsContracts.API
+        package let orderId: String
     }
 }
 
 extension ElevenLabs.Path.V1.Productions {
-    public var orders: ElevenLabs.Path.V1.Productions.Orders { .init(contract: contract) }
+    public func order(_ orderId: String) -> ElevenLabs.Path.V1.Productions.Order { .init(contract: contract, orderId: orderId) }
 }
 
-extension ElevenLabs.Path.V1.Productions.Orders {
-    public func list(
-        pageSize: Int64? = nil,
-        offset: Int64? = nil,
-        status: [ElevenLabsContracts4.V1.Productions.Orders.Request.ListQuery.Status]? = nil,
-        startDate: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-        endDate: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
-    ) async throws(ElevenLabs.Failure) -> ElevenLabs.ListOrdersResponse {
-        try await self.contract.v1.productions.orders.list(
-            ElevenLabsContracts4.V1.Productions.Orders.Request.ListQuery(pageSize: pageSize, offset: offset, status: status, startDate: startDate, endDate: endDate)
-        )
+extension ElevenLabs.Path.V1.Productions.Order {
+    public func get() async throws(ElevenLabs.Failure) -> ElevenLabs.OrderResponse { try await self.contract.v1.productions.orders.get(orderId: self.orderId) }
+
+    public func update(request: ElevenLabs.UpdateOrderRequest) async throws(ElevenLabs.Failure) -> ElevenLabs.UpdateOrderResponse {
+        try await self.contract.v1.productions.orders.update(orderId: self.orderId, ElevenLabsContracts4.V1.Productions.Orders.Request.Update(request: request))
     }
 
-    public func create(_ request: ElevenLabs.CreateOrderRequest) async throws(ElevenLabs.Failure) -> ElevenLabs.CreateOrderResponse { try await self.contract.v1.productions.orders.create(request) }
+    public func submit() async throws(ElevenLabs.Failure) -> ElevenLabs.SubmitOrderResponse { try await self.contract.v1.productions.orders.submit(orderId: self.orderId) }
 }

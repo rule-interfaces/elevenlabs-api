@@ -74,7 +74,7 @@ extension ElevenLabsContracts5.V1.Reception.CustomerFacingAgents {
 }
 
 extension ElevenLabsContracts5.V1.Reception.CustomerFacingAgents.Request {
-    public struct ListHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListHeaders: Hashable, HTTP.Header.Record {
         public var xiWorkspaceId: String
 
         public init(xiWorkspaceId: String) {
@@ -84,7 +84,7 @@ extension ElevenLabsContracts5.V1.Reception.CustomerFacingAgents.Request {
 }
 
 extension ElevenLabsContracts5.V1.Reception.CustomerFacingAgents.Request {
-    public struct UpdateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UpdateHeaders: Hashable, HTTP.Header.Record {
         public var xiWorkspaceId: String
 
         public init(xiWorkspaceId: String) {
@@ -109,7 +109,7 @@ extension ElevenLabsContracts5.V1.Reception.CustomerFacingAgents.Request {
 }
 
 extension ElevenLabsContracts5.V1.Reception.CustomerFacingAgents.Request {
-    public struct ActivateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ActivateHeaders: Hashable, HTTP.Header.Record {
         public var xiWorkspaceId: String
 
         public init(xiWorkspaceId: String) {

@@ -1,31 +1,24 @@
 public import ElevenLabs_Calls_1
-public import ElevenLabs_Contracts_2
+import ElevenLabs_Contracts_2
 import ElevenLabs_Contracts_6
-public import ElevenLabs_Types
-public import ElevenLabs_Types_5
-public import JSON
+public import ElevenLabs_Types_3
 
-extension ElevenLabs.Path.V1.Convai {
-    public struct AnalysisItem: Sendable {
+extension ElevenLabs.Path.V1.Convai.AnalysisItem {
+    public struct DependentAgents: Sendable {
         package let contract: ElevenLabsContracts.API
         package let analysisItemId: String
     }
 }
 
-extension ElevenLabs.Path.V1.Convai {
-    public func analysisItem(_ analysisItemId: String) -> ElevenLabs.Path.V1.Convai.AnalysisItem { .init(contract: contract, analysisItemId: analysisItemId) }
+extension ElevenLabs.Path.V1.Convai.AnalysisItem {
+    public var dependentAgents: ElevenLabs.Path.V1.Convai.AnalysisItem.DependentAgents { .init(contract: contract, analysisItemId: analysisItemId) }
 }
 
-extension ElevenLabs.Path.V1.Convai.AnalysisItem {
-    public func get() async throws(ElevenLabs.Failure) -> ElevenLabs.AnalysisItemResponseModel { try await self.contract.v1.convai.analysisItems.get(analysisItemId: self.analysisItemId) }
-
-    public func update(_ request: ElevenLabsContracts2.V1.Convai.AnalysisItems.Request.UpdateBody) async throws(ElevenLabs.Failure) -> ElevenLabs.AnalysisItemResponseModel {
-        try await self.contract.v1.convai.analysisItems.update(analysisItemId: self.analysisItemId, request)
+extension ElevenLabs.Path.V1.Convai.AnalysisItem.DependentAgents {
+    public func get(pageSize: Int64? = nil, cursor: String? = nil) async throws(ElevenLabs.Failure) -> ElevenLabs.GetAnalysisItemDependentAgentsResponseModel {
+        try await self.contract.v1.convai.analysisItems.dependentAgents.get(
+            analysisItemId: self.analysisItemId,
+            ElevenLabsContracts2.V1.Convai.AnalysisItems.DependentAgents.Request.GetQuery(pageSize: pageSize, cursor: cursor)
+        )
     }
-
-    public func delete(force: Bool? = nil) async throws(ElevenLabs.Failure) -> JSON {
-        try await self.contract.v1.convai.analysisItems.delete(analysisItemId: self.analysisItemId, ElevenLabsContracts2.V1.Convai.AnalysisItems.Request.DeleteQuery(force: force))
-    }
-
-    public func copy() async throws(ElevenLabs.Failure) -> ElevenLabs.AnalysisItemResponseModel { try await self.contract.v1.convai.analysisItems.copy(analysisItemId: self.analysisItemId) }
 }

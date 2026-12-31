@@ -44,7 +44,7 @@ extension ElevenLabsContracts1.V1.Convai.Agents.Branches.Procedures.Visibility {
 }
 
 extension ElevenLabsContracts1.V1.Convai.Agents.Branches.Procedures.Visibility.Request {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Update: Hashable, Sendable, JSON.Coded {
         public var visibility: ElevenLabs.ProcedureVisibilityInput?
 

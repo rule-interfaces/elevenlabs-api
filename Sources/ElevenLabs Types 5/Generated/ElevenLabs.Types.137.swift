@@ -4,7 +4,7 @@ public import JSON
 public import JSON_Macros
 
 extension ElevenLabs {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct ReceptionResellerBillingPeriod: Hashable, Sendable, JSON.Coded {
         public var billingCycleId: String
         public var startUnix: Int64

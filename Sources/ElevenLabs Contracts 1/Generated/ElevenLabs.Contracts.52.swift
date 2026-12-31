@@ -124,7 +124,7 @@ extension ElevenLabsContracts1.V1.Convai.TestInvocations.Request {
 }
 
 extension ElevenLabsContracts1.V1.Convai.TestInvocations.Request {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Update: Hashable, Sendable, JSON.Coded {
         public var name: String?
 

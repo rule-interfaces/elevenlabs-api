@@ -3,7 +3,7 @@ public import JSON
 public import JSON_Macros
 
 extension ElevenLabs {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct ConversationHistoryTranscriptToolCallApiIntegrationWebhookDetailsOutput: Hashable, Sendable, JSON.Coded {
         public let type: ElevenLabs.ConversationHistoryTranscriptToolCallApiIntegrationWebhookDetailsOutput.TypeValue
         public var integrationId: String

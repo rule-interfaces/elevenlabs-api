@@ -3,7 +3,7 @@ public import JSON
 public import JSON_Macros
 
 extension ElevenLabs {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct SentimentAggregate: Hashable, Sendable, JSON.Coded {
         public var scoredConversationCount: Int64
         public var positiveCount: Int64

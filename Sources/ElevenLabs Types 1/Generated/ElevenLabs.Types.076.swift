@@ -2,7 +2,7 @@ public import JSON
 public import JSON_Macros
 
 extension ElevenLabs {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct AudioEffectsFilterPresetResponseModel: Hashable, Sendable, JSON.Coded {
         public var filterPresetId: String
         public var name: String
@@ -17,7 +17,7 @@ extension ElevenLabs {
 }
 
 extension ElevenLabs {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct AudioEffectsEnvironmentResponseModel: Hashable, Sendable, JSON.Coded {
         public var environmentId: String
         public var name: String

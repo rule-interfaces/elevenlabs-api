@@ -13,7 +13,7 @@ extension ElevenLabs {
 }
 
 extension ElevenLabs {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct ChunkingOverride: Hashable, Sendable, JSON.Coded {
         public var maxChunkSize: Int64?
         public var overlapPercentage: Int64?

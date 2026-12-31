@@ -1,34 +1,20 @@
 public import ElevenLabs_Calls_1
 import ElevenLabs_Contracts_2
 import ElevenLabs_Contracts_6
-public import ElevenLabs_Types
-public import ElevenLabs_Types_2
-public import ElevenLabs_Types_5
+public import ElevenLabs_Types_6
 
-extension ElevenLabs.Path.V1.Convai {
-    public struct Secrets: Sendable {
+extension ElevenLabs.Path.V1.Convai.BatchCalling {
+    public struct Workspace: Sendable {
         package let contract: ElevenLabsContracts.API
     }
 }
 
-extension ElevenLabs.Path.V1.Convai {
-    public var secrets: ElevenLabs.Path.V1.Convai.Secrets { .init(contract: contract) }
+extension ElevenLabs.Path.V1.Convai.BatchCalling {
+    public var workspace: ElevenLabs.Path.V1.Convai.BatchCalling.Workspace { .init(contract: contract) }
 }
 
-extension ElevenLabs.Path.V1.Convai.Secrets {
-    public func list(
-        pageSize: Int64? = nil,
-        dependencyLimit: Int64? = nil,
-        search: String? = nil,
-        includeDependencies: Bool? = nil,
-        cursor: String? = nil
-    ) async throws(ElevenLabs.Failure) -> ElevenLabs.GetWorkspaceSecretsResponseModel {
-        try await self.contract.v1.convai.secrets.list(
-            ElevenLabsContracts2.V1.Convai.Secrets.Request.ListQuery(pageSize: pageSize, dependencyLimit: dependencyLimit, search: search, includeDependencies: includeDependencies, cursor: cursor)
-        )
-    }
-
-    public func create(name: String, value: String) async throws(ElevenLabs.Failure) -> ElevenLabs.PostWorkspaceSecretResponseModel {
-        try await self.contract.v1.convai.secrets.create(ElevenLabsContracts2.V1.Convai.Secrets.Request.Create(name: name, value: value))
+extension ElevenLabs.Path.V1.Convai.BatchCalling.Workspace {
+    public func list(limit: Int64? = nil, lastDoc: String? = nil, agentId: String? = nil) async throws(ElevenLabs.Failure) -> ElevenLabs.WorkspaceBatchCallsResponse {
+        try await self.contract.v1.convai.batchCalling.workspace.list(ElevenLabsContracts2.V1.Convai.BatchCalling.Workspace.Request.ListQuery(limit: limit, lastDoc: lastDoc, agentId: agentId))
     }
 }

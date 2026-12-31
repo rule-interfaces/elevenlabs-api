@@ -1,24 +1,33 @@
 public import ElevenLabs_Calls_1
-import ElevenLabs_Contracts_2
+public import ElevenLabs_Contracts_2
 import ElevenLabs_Contracts_6
-public import ElevenLabs_Types
+public import ElevenLabs_Types_3
+public import ElevenLabs_Types_4
 
-extension ElevenLabs.Path.V1.Convai.OutboundCampaigns.Campaign {
-    public struct Export: Sendable {
+extension ElevenLabs.Path.V1.Convai {
+    public struct EnvironmentVariables: Sendable {
         package let contract: ElevenLabsContracts.API
-        package let campaignId: String
     }
 }
 
-extension ElevenLabs.Path.V1.Convai.OutboundCampaigns.Campaign {
-    public var export: ElevenLabs.Path.V1.Convai.OutboundCampaigns.Campaign.Export { .init(contract: contract, campaignId: campaignId) }
+extension ElevenLabs.Path.V1.Convai {
+    public var environmentVariables: ElevenLabs.Path.V1.Convai.EnvironmentVariables { .init(contract: contract) }
 }
 
-extension ElevenLabs.Path.V1.Convai.OutboundCampaigns.Campaign.Export {
-    public func get(limit: Int64? = nil) async throws(ElevenLabs.Failure) -> String {
-        try await self.contract.v1.convai.outboundCampaigns.campaigns.export.get(
-            campaignId: self.campaignId,
-            ElevenLabsContracts2.V1.Convai.OutboundCampaigns.Campaigns.Export.Request.GetQuery(limit: limit)
+extension ElevenLabs.Path.V1.Convai.EnvironmentVariables {
+    public func list(
+        cursor: String? = nil,
+        pageSize: Int64? = nil,
+        label: String? = nil,
+        environment: String? = nil,
+        type: ElevenLabsContracts2.V1.Convai.EnvironmentVariables.Request.ListQuery.TypeValue? = nil
+    ) async throws(ElevenLabs.Failure) -> ElevenLabs.EnvironmentVariablesListResponse {
+        try await self.contract.v1.convai.environmentVariables.list(
+            ElevenLabsContracts2.V1.Convai.EnvironmentVariables.Request.ListQuery(cursor: cursor, pageSize: pageSize, label: label, environment: environment, type: type)
         )
+    }
+
+    public func create(_ request: ElevenLabsContracts2.V1.Convai.EnvironmentVariables.Request.CreateBody) async throws(ElevenLabs.Failure) -> ElevenLabs.EnvironmentVariableResponse {
+        try await self.contract.v1.convai.environmentVariables.create(request)
     }
 }

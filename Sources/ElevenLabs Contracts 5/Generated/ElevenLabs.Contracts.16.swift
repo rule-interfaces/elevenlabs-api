@@ -81,7 +81,7 @@ extension ElevenLabsContracts5.V1.Reception.CustomerFacingAgents.TransferRules {
 }
 
 extension ElevenLabsContracts5.V1.Reception.CustomerFacingAgents.TransferRules.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var xiWorkspaceId: String
 
         public init(xiWorkspaceId: String) {
@@ -108,7 +108,7 @@ extension ElevenLabsContracts5.V1.Reception.CustomerFacingAgents.TransferRules.R
 }
 
 extension ElevenLabsContracts5.V1.Reception.CustomerFacingAgents.TransferRules.Request {
-    public struct ReplaceHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ReplaceHeaders: Hashable, HTTP.Header.Record {
         public var xiWorkspaceId: String
 
         public init(xiWorkspaceId: String) {
@@ -135,7 +135,7 @@ extension ElevenLabsContracts5.V1.Reception.CustomerFacingAgents.TransferRules.R
 }
 
 extension ElevenLabsContracts5.V1.Reception.CustomerFacingAgents.TransferRules.Request {
-    public struct DeleteHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteHeaders: Hashable, HTTP.Header.Record {
         public var xiWorkspaceId: String
 
         public init(xiWorkspaceId: String) {

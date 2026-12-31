@@ -1,27 +1,21 @@
 public import ElevenLabs_Calls_1
 import ElevenLabs_Contracts_2
 import ElevenLabs_Contracts_6
-public import ElevenLabs_Types
-public import ElevenLabs_Types_5
-public import ElevenLabs_Types_6
+public import ElevenLabs_Types_4
 
-extension ElevenLabs.Path.V1.Convai {
-    public struct Batch: Sendable {
+extension ElevenLabs.Path.V1.Convai.McpServer {
+    public struct Tools: Sendable {
         package let contract: ElevenLabsContracts.API
-        package let batchId: String
+        package let mcpServerId: String
     }
 }
 
-extension ElevenLabs.Path.V1.Convai {
-    public func batch(_ batchId: String) -> ElevenLabs.Path.V1.Convai.Batch { .init(contract: contract, batchId: batchId) }
+extension ElevenLabs.Path.V1.Convai.McpServer {
+    public var tools: ElevenLabs.Path.V1.Convai.McpServer.Tools { .init(contract: contract, mcpServerId: mcpServerId) }
 }
 
-extension ElevenLabs.Path.V1.Convai.Batch {
-    public func get() async throws(ElevenLabs.Failure) -> ElevenLabs.BatchCallDetailedResponse { try await self.contract.v1.convai.batchCalling.get(batchId: self.batchId) }
-
-    public func delete() async throws(ElevenLabs.Failure) { try await self.contract.v1.convai.batchCalling.delete(batchId: self.batchId) }
-
-    public func cancel() async throws(ElevenLabs.Failure) -> ElevenLabs.BatchCallResponse { try await self.contract.v1.convai.batchCalling.cancel(batchId: self.batchId) }
-
-    public func retry() async throws(ElevenLabs.Failure) -> ElevenLabs.BatchCallResponse { try await self.contract.v1.convai.batchCalling.retry(batchId: self.batchId) }
+extension ElevenLabs.Path.V1.Convai.McpServer.Tools {
+    public func list(environment: String? = nil) async throws(ElevenLabs.Failure) -> ElevenLabs.ListMCPToolsResponseModel {
+        try await self.contract.v1.convai.mcpServers.tools.list(mcpServerId: self.mcpServerId, ElevenLabsContracts2.V1.Convai.McpServers.Tools.Request.ListQuery(environment: environment))
+    }
 }

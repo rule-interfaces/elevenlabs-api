@@ -1,6 +1,5 @@
 public import ElevenLabs_Contracts_2
 import ElevenLabs_Contracts_6
-public import ElevenLabs_Types
 public import ElevenLabs_Types_4
 
 extension ElevenLabs.Path.V1.Convai.V2 {

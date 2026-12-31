@@ -5,7 +5,7 @@ public import JSON
 public import JSON_Macros
 
 extension ElevenLabs {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct WorkflowSayNodeModelOutput: Hashable, Sendable, JSON.Coded {
         public let type: ElevenLabs.WorkflowSayNodeModelOutput.TypeValue
         public var position: ElevenLabs.PositionOutput
