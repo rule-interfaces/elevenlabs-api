@@ -2,7 +2,7 @@ public import Byte
 public import ElevenLabs_Contracts_3
 public import ElevenLabs_Types
 public import HTTP
-public import HTTP_Router_Stream
+public import HTTP_Router_Interface
 
 extension ElevenLabs.Path.V1.VoiceChanger {
     public struct Item: Sendable {

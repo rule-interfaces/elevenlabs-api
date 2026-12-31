@@ -2,8 +2,8 @@ public import ElevenLabs_Calls_1
 public import ElevenLabs_Contracts_4
 public import ElevenLabs_Types
 public import HTTP
+public import HTTP_Router_Interface
 public import HTTP_Router_Reply
-public import HTTP_Router_Stream
 public import JSON
 
 extension ElevenLabs.Path.V1.Music.Detailed {

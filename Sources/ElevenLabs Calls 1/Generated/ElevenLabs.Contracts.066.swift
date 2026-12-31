@@ -3,7 +3,7 @@ import ElevenLabs_Contracts_3
 public import ElevenLabs_Types
 public import ElevenLabs_Types_2
 public import HTTP
-public import HTTP_Router_Stream
+public import HTTP_Router_Interface
 
 extension ElevenLabs.Path.V1.Studio.Project.Chapter {
     public struct ChapterSnapshot: Sendable {

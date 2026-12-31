@@ -2,7 +2,7 @@ public import ElevenLabs_Contracts_3
 public import ElevenLabs_Types
 public import ElevenLabs_Types_3
 public import HTTP
-public import HTTP_Router_Stream
+public import HTTP_Router_Interface
 
 extension ElevenLabs.Path.V1.TextToDialogue.Stream {
     public struct WithTimestamps: Sendable {

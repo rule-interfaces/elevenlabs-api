@@ -3,7 +3,7 @@ public import ElevenLabs_Calls_1
 import ElevenLabs_Contracts_3
 public import ElevenLabs_Types
 public import HTTP
-public import HTTP_Router_Stream
+public import HTTP_Router_Interface
 
 extension ElevenLabs.Path.V1.GeneratedVoice {
     public struct Stream: Sendable {

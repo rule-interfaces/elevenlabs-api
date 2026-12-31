@@ -3,8 +3,8 @@ public import ElevenLabs_Contracts_3
 public import ElevenLabs_Types
 public import HTTP
 public import HTTP_Router
+public import HTTP_Router_Interface
 public import HTTP_Router_Multipart
-public import HTTP_Router_Stream
 
 extension ElevenLabs.Path.V1.AudioIsolation {
     public struct Stream: Sendable {
