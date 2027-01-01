@@ -1,3 +1,4 @@
+public import Async_Sequence
 public import Byte
 public import ElevenLabs_Types
 public import Form
@@ -15,7 +16,7 @@ extension ElevenLabsContracts3.V1.AudioIsolation {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct Stream: Stream.Interface, Sendable {
         public protocol Interface {
-            func create(_ request: ElevenLabsContracts3.V1.AudioIsolation.Stream.Request.Create) async throws(ElevenLabs.Failure) -> HTTP.Stream<[Byte], ElevenLabs.Failure>
+            func create(_ request: ElevenLabsContracts3.V1.AudioIsolation.Stream.Request.Create) async throws(ElevenLabs.Failure) -> Async.Sequence.Witness<[Byte], ElevenLabs.Failure>
         }
     }
 }

@@ -1,9 +1,9 @@
+public import Async_Sequence
 public import Byte
 public import ElevenLabs_Calls_1
 public import ElevenLabs_Contracts_4
 public import ElevenLabs_Types_5
 public import HTTP
-public import HTTP_Router_Interface
 public import HTTP_Router_Reply
 
 extension ElevenLabs.Path.V1.Music {
@@ -33,7 +33,7 @@ extension ElevenLabs.Path.V1.Music.Stream {
         finetuneStrength: Double? = nil,
         usePhoneticNames: Bool? = nil,
         storeForInpainting: Bool? = nil
-    ) async throws(ElevenLabs.Failure) -> HTTP.Stream<[Byte], ElevenLabs.Failure> {
+    ) async throws(ElevenLabs.Failure) -> Async.Sequence.Witness<[Byte], ElevenLabs.Failure> {
         try await self.contract.v1.music.stream.create(
             ElevenLabsContracts4.V1.Music.Stream.Request.CreateQuery(outputFormat: outputFormat, enableLogging: enableLogging),
             ElevenLabsContracts4.V1.Music.Stream.Request.Create(
@@ -70,7 +70,7 @@ extension ElevenLabs.Path.V1.Music.Stream {
         finetuneStrength: Double? = nil,
         usePhoneticNames: Bool? = nil,
         storeForInpainting: Bool? = nil
-    ) async throws(ElevenLabs.Failure) -> HTTP.Reply.Message<ElevenLabsContracts4.V1.Music.Stream.Reply.CreateHeaders, HTTP.Stream<[Byte], ElevenLabs.Failure>> {
+    ) async throws(ElevenLabs.Failure) -> HTTP.Reply.Message<ElevenLabsContracts4.V1.Music.Stream.Reply.CreateHeaders, Async.Sequence.Witness<[Byte], ElevenLabs.Failure>> {
         try await self.contract.v1.music.stream.create(
             ElevenLabsContracts4.V1.Music.Stream.Request.CreateQuery(outputFormat: outputFormat, enableLogging: enableLogging),
             ElevenLabsContracts4.V1.Music.Stream.Request.Create(

@@ -1,3 +1,4 @@
+public import Async_Sequence
 public import ElevenLabs_Types
 public import ElevenLabs_Types_1
 public import ElevenLabs_Types_2
@@ -23,7 +24,7 @@ extension ElevenLabsContracts3.V1.TextToDialogue.Stream {
             func create(
                 _ query: ElevenLabsContracts3.V1.TextToDialogue.Stream.WithTimestamps.Request.CreateQuery,
                 _ request: ElevenLabsContracts3.V1.TextToDialogue.Stream.WithTimestamps.Request.Create
-            ) async throws(ElevenLabs.Failure) -> HTTP.Stream<ElevenLabs.StreamingAudioChunkWithTimestampsAndVoiceSegmentsResponseModel, ElevenLabs.Failure>
+            ) async throws(ElevenLabs.Failure) -> Async.Sequence.Witness<ElevenLabs.StreamingAudioChunkWithTimestampsAndVoiceSegmentsResponseModel, ElevenLabs.Failure>
         }
     }
 }

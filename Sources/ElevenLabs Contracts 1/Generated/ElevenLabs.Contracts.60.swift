@@ -1,3 +1,4 @@
+public import Async_Sequence
 public import ElevenLabs_Types
 public import ElevenLabs_Types_1
 public import ElevenLabs_Types_4
@@ -20,7 +21,7 @@ extension ElevenLabsContracts1.V1.Convai.Conversations.Messages {
             func create(
                 conversationId: String,
                 _ request: ElevenLabsContracts1.V1.Convai.Conversations.Messages.Stream.Request.Create
-            ) async throws(ElevenLabs.Failure) -> HTTP.Stream<ElevenLabs.StreamEnvelope, ElevenLabs.Failure>
+            ) async throws(ElevenLabs.Failure) -> Async.Sequence.Witness<ElevenLabs.StreamEnvelope, ElevenLabs.Failure>
         }
     }
 }

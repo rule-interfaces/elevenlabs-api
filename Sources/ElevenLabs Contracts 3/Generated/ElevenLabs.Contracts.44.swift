@@ -1,3 +1,4 @@
+public import Async_Sequence
 public import Byte
 public import ElevenLabs_Types
 public import ElevenLabs_Types_3
@@ -22,7 +23,7 @@ extension ElevenLabsContracts3.V1.Studio.Projects {
                 projectId: String,
                 projectSnapshotId: String,
                 _ request: ElevenLabsContracts3.V1.Studio.Projects.Snapshots.Request.Stream
-            ) async throws(ElevenLabs.Failure) -> HTTP.Stream<[Byte], ElevenLabs.Failure>
+            ) async throws(ElevenLabs.Failure) -> Async.Sequence.Witness<[Byte], ElevenLabs.Failure>
             func archive(projectId: String, projectSnapshotId: String) async throws(ElevenLabs.Failure) -> [Byte]
         }
     }

@@ -1,9 +1,8 @@
+public import Async_Sequence
 public import Byte
 import ElevenLabs_Contracts_3
 public import ElevenLabs_Types
 public import ElevenLabs_Types_2
-public import HTTP
-public import HTTP_Router_Interface
 
 extension ElevenLabs.Path.V1.Studio.Project.Chapter {
     public struct ChapterSnapshot: Sendable {
@@ -25,7 +24,7 @@ extension ElevenLabs.Path.V1.Studio.Project.Chapter.ChapterSnapshot {
         try await self.contract.v1.studio.projects.chapters.snapshots.get(projectId: self.projectId, chapterId: self.chapterId, chapterSnapshotId: self.chapterSnapshotId)
     }
 
-    public func stream(convertToMpeg: Bool? = nil) async throws(ElevenLabs.Failure) -> HTTP.Stream<[Byte], ElevenLabs.Failure> {
+    public func stream(convertToMpeg: Bool? = nil) async throws(ElevenLabs.Failure) -> Async.Sequence.Witness<[Byte], ElevenLabs.Failure> {
         try await self.contract.v1.studio.projects.chapters.snapshots.stream(
             projectId: self.projectId,
             chapterId: self.chapterId,

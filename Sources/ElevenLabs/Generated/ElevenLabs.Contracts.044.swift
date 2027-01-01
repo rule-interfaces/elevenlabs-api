@@ -1,9 +1,8 @@
+public import Async_Sequence
 public import ElevenLabs_Calls_1
 public import ElevenLabs_Contracts_1
 import ElevenLabs_Contracts_6
 public import ElevenLabs_Types_5
-public import HTTP
-public import HTTP_Router_Interface
 
 extension ElevenLabs.Path.V1.Convai.ConversationStep.Messages {
     public struct Stream: Sendable {
@@ -19,7 +18,7 @@ extension ElevenLabs.Path.V1.Convai.ConversationStep.Messages {
 extension ElevenLabs.Path.V1.Convai.ConversationStep.Messages.Stream {
     public func create(
         input: [ElevenLabsContracts1.V1.Convai.Conversations.Messages.Stream.Request.Create.Input]
-    ) async throws(ElevenLabs.Failure) -> HTTP.Stream<ElevenLabs.StreamEnvelope, ElevenLabs.Failure> {
+    ) async throws(ElevenLabs.Failure) -> Async.Sequence.Witness<ElevenLabs.StreamEnvelope, ElevenLabs.Failure> {
         try await self.contract.v1.convai.conversations.messages.stream.create(
             conversationId: self.conversationId,
             ElevenLabsContracts1.V1.Convai.Conversations.Messages.Stream.Request.Create(input: input)

@@ -1,9 +1,8 @@
+public import Async_Sequence
 public import ElevenLabs_Calls_1
 import ElevenLabs_Contracts_1
 import ElevenLabs_Contracts_6
 public import ElevenLabs_Types_5
-public import HTTP
-public import HTTP_Router_Interface
 
 extension ElevenLabs.Path.V1.Convai.ConversationStep.Turn {
     public struct Events: Sendable {
@@ -18,7 +17,7 @@ extension ElevenLabs.Path.V1.Convai.ConversationStep.Turn {
 }
 
 extension ElevenLabs.Path.V1.Convai.ConversationStep.Turn.Events {
-    public func get(lastEventId: String? = nil) async throws(ElevenLabs.Failure) -> HTTP.Stream<ElevenLabs.StreamEnvelope, ElevenLabs.Failure> {
+    public func get(lastEventId: String? = nil) async throws(ElevenLabs.Failure) -> Async.Sequence.Witness<ElevenLabs.StreamEnvelope, ElevenLabs.Failure> {
         try await self.contract.v1.convai.conversations.turns.events.get(
             conversationId: self.conversationId,
             turnId: self.turnId,

@@ -1,9 +1,8 @@
+public import Async_Sequence
 public import Byte
 public import ElevenLabs_Contracts_3
 public import ElevenLabs_Types_1
 public import ElevenLabs_Types_2
-public import HTTP
-public import HTTP_Router_Interface
 
 extension ElevenLabs.Path.V1.TextToSpeech.Item {
     public struct Stream: Sendable {
@@ -35,7 +34,7 @@ extension ElevenLabs.Path.V1.TextToSpeech.Item.Stream {
         applyTextNormalization: ElevenLabsContracts3.V1.TextToSpeech.Stream.RequestValues.CallAsFunction.ApplyTextNormalization? = nil,
         applyLanguageTextNormalization: Bool? = nil,
         audioEffects: ElevenLabs.EffectsSpecInput? = nil
-    ) async throws(ElevenLabs.Failure) -> HTTP.Stream<[Byte], ElevenLabs.Failure> {
+    ) async throws(ElevenLabs.Failure) -> Async.Sequence.Witness<[Byte], ElevenLabs.Failure> {
         try await self.contract.v1.textToSpeech.stream(
             voiceId: self.voiceId,
             ElevenLabsContracts3.V1.TextToSpeech.Stream.RequestValues.CallAsFunctionQuery(enableLogging: enableLogging, optimizeStreamingLatency: optimizeStreamingLatency, outputFormat: outputFormat),

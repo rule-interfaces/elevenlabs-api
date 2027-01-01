@@ -1,3 +1,4 @@
+public import Async_Sequence
 public import Byte
 public import ElevenLabs_Types
 public import ElevenLabs_Types_2
@@ -23,7 +24,7 @@ extension ElevenLabsContracts3.V1.Studio.Projects.Chapters {
                 chapterId: String,
                 chapterSnapshotId: String,
                 _ request: ElevenLabsContracts3.V1.Studio.Projects.Chapters.Snapshots.Request.Stream
-            ) async throws(ElevenLabs.Failure) -> HTTP.Stream<[Byte], ElevenLabs.Failure>
+            ) async throws(ElevenLabs.Failure) -> Async.Sequence.Witness<[Byte], ElevenLabs.Failure>
         }
     }
 }

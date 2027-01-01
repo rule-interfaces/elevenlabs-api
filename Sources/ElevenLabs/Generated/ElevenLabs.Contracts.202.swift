@@ -1,8 +1,7 @@
+public import Async_Sequence
 public import Byte
 public import ElevenLabs_Calls_1
 import ElevenLabs_Contracts_3
-public import HTTP
-public import HTTP_Router_Interface
 
 extension ElevenLabs.Path.V1.GeneratedVoice {
     public struct Stream: Sendable {
@@ -16,5 +15,7 @@ extension ElevenLabs.Path.V1.GeneratedVoice {
 }
 
 extension ElevenLabs.Path.V1.GeneratedVoice.Stream {
-    public func get() async throws(ElevenLabs.Failure) -> HTTP.Stream<[Byte], ElevenLabs.Failure> { try await self.contract.v1.textToVoice.stream.get(generatedVoiceId: self.generatedVoiceId) }
+    public func get() async throws(ElevenLabs.Failure) -> Async.Sequence.Witness<[Byte], ElevenLabs.Failure> {
+        try await self.contract.v1.textToVoice.stream.get(generatedVoiceId: self.generatedVoiceId)
+    }
 }

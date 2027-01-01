@@ -1,3 +1,4 @@
+public import Async_Sequence
 public import Byte
 public import ElevenLabs_Types
 public import Form
@@ -25,7 +26,7 @@ extension ElevenLabsContracts3.V1 {
                 voiceId: String,
                 _ query: ElevenLabsContracts3.V1.VoiceChanger.Request.StreamQuery,
                 _ request: ElevenLabsContracts3.V1.VoiceChanger.Request.Stream
-            ) async throws(ElevenLabs.Failure) -> HTTP.Stream<[Byte], ElevenLabs.Failure>
+            ) async throws(ElevenLabs.Failure) -> Async.Sequence.Witness<[Byte], ElevenLabs.Failure>
         }
     }
 }

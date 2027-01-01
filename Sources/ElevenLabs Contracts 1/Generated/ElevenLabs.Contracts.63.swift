@@ -1,3 +1,4 @@
+public import Async_Sequence
 import Coder_Macros
 public import ElevenLabs_Types
 public import ElevenLabs_Types_5
@@ -20,7 +21,7 @@ extension ElevenLabsContracts1.V1.Convai.Conversations.Turns {
                 conversationId: String,
                 turnId: String,
                 _ headers: ElevenLabsContracts1.V1.Convai.Conversations.Turns.Events.Request.GetHeaders
-            ) async throws(ElevenLabs.Failure) -> HTTP.Stream<ElevenLabs.StreamEnvelope, ElevenLabs.Failure>
+            ) async throws(ElevenLabs.Failure) -> Async.Sequence.Witness<ElevenLabs.StreamEnvelope, ElevenLabs.Failure>
         }
     }
 }

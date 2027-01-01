@@ -1,8 +1,8 @@
+public import Async_Sequence
 public import Byte
 public import ElevenLabs_Contracts_3
 public import HTTP
 public import HTTP_Router
-public import HTTP_Router_Interface
 public import HTTP_Router_Multipart
 
 extension ElevenLabs.Path.V1.AudioIsolation {
@@ -19,7 +19,7 @@ extension ElevenLabs.Path.V1.AudioIsolation.Stream {
     public func create(
         audio: HTTP.Body.Multipart.File,
         fileFormat: ElevenLabsContracts3.V1.AudioIsolation.Stream.Request.Create.Values.FileFormat? = nil
-    ) async throws(ElevenLabs.Failure) -> HTTP.Stream<[Byte], ElevenLabs.Failure> {
+    ) async throws(ElevenLabs.Failure) -> Async.Sequence.Witness<[Byte], ElevenLabs.Failure> {
         try await self.contract.v1.audioIsolation.stream.create(ElevenLabsContracts3.V1.AudioIsolation.Stream.Request.Create(audio: audio, fileFormat: fileFormat))
     }
 }

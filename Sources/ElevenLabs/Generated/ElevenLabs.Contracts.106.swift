@@ -1,8 +1,8 @@
+public import Async_Sequence
 public import ElevenLabs_Calls_1
 public import ElevenLabs_Contracts_4
 public import ElevenLabs_Types_5
 public import HTTP
-public import HTTP_Router_Interface
 public import HTTP_Router_Reply
 public import JSON
 
@@ -35,7 +35,7 @@ extension ElevenLabs.Path.V1.Music.Detailed.Stream {
         storeForInpainting: Bool? = nil,
         withTimestamps: Bool? = nil,
         withWaveformVisual: Bool? = nil
-    ) async throws(ElevenLabs.Failure) -> HTTP.Stream<JSON, ElevenLabs.Failure> {
+    ) async throws(ElevenLabs.Failure) -> Async.Sequence.Witness<JSON, ElevenLabs.Failure> {
         try await self.contract.v1.music.detailed.stream.create(
             ElevenLabsContracts4.V1.Music.Detailed.Stream.Request.CreateQuery(outputFormat: outputFormat, enableLogging: enableLogging),
             ElevenLabsContracts4.V1.Music.Detailed.Stream.Request.Create(
@@ -76,7 +76,7 @@ extension ElevenLabs.Path.V1.Music.Detailed.Stream {
         storeForInpainting: Bool? = nil,
         withTimestamps: Bool? = nil,
         withWaveformVisual: Bool? = nil
-    ) async throws(ElevenLabs.Failure) -> HTTP.Reply.Message<ElevenLabsContracts4.V1.Music.Detailed.Stream.Reply.CreateHeaders, HTTP.Stream<JSON, ElevenLabs.Failure>> {
+    ) async throws(ElevenLabs.Failure) -> HTTP.Reply.Message<ElevenLabsContracts4.V1.Music.Detailed.Stream.Reply.CreateHeaders, Async.Sequence.Witness<JSON, ElevenLabs.Failure>> {
         try await self.contract.v1.music.detailed.stream.create(
             ElevenLabsContracts4.V1.Music.Detailed.Stream.Request.CreateQuery(outputFormat: outputFormat, enableLogging: enableLogging),
             ElevenLabsContracts4.V1.Music.Detailed.Stream.Request.Create(

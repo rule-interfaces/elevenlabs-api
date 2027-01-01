@@ -1,3 +1,4 @@
+public import Async_Sequence
 import Coder_Macros
 public import ElevenLabs_Types
 public import ElevenLabs_Types_5
@@ -22,7 +23,7 @@ extension ElevenLabsContracts4.V1.Music.Detailed {
             func create(
                 _ query: ElevenLabsContracts4.V1.Music.Detailed.Stream.Request.CreateQuery,
                 _ request: ElevenLabsContracts4.V1.Music.Detailed.Stream.Request.Create
-            ) async throws(ElevenLabs.Failure) -> HTTP.Reply.Message<ElevenLabsContracts4.V1.Music.Detailed.Stream.Reply.CreateHeaders, HTTP.Stream<JSON, ElevenLabs.Failure>>
+            ) async throws(ElevenLabs.Failure) -> HTTP.Reply.Message<ElevenLabsContracts4.V1.Music.Detailed.Stream.Reply.CreateHeaders, Async.Sequence.Witness<JSON, ElevenLabs.Failure>>
         }
     }
 }

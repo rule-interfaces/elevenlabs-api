@@ -1,8 +1,8 @@
+public import Async_Sequence
 public import Byte
 public import ElevenLabs_Contracts_3
 public import HTTP
 public import HTTP_Router
-public import HTTP_Router_Interface
 public import HTTP_Router_Multipart
 
 extension ElevenLabs.Path.V1.VoiceChanger {
@@ -70,7 +70,7 @@ extension ElevenLabs.Path.V1.VoiceChanger.Item {
         melodyStrength: Double? = nil,
         cadenceStrength: Double? = nil,
         targetAccent: ElevenLabsContracts3.V1.VoiceChanger.Request.Stream.Values.TargetAccent? = nil
-    ) async throws(ElevenLabs.Failure) -> HTTP.Stream<[Byte], ElevenLabs.Failure> {
+    ) async throws(ElevenLabs.Failure) -> Async.Sequence.Witness<[Byte], ElevenLabs.Failure> {
         try await self.contract.v1.voiceChanger.stream(
             voiceId: self.voiceId,
             ElevenLabsContracts3.V1.VoiceChanger.Request.StreamQuery(enableLogging: enableLogging, optimizeStreamingLatency: optimizeStreamingLatency, outputFormat: outputFormat),

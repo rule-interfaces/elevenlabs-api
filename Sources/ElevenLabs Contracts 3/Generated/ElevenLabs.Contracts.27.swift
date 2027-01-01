@@ -1,3 +1,4 @@
+public import Async_Sequence
 public import ElevenLabs_Types
 public import ElevenLabs_Types_1
 public import ElevenLabs_Types_2
@@ -24,7 +25,7 @@ extension ElevenLabsContracts3.V1.TextToSpeech.Stream {
                 voiceId: String,
                 _ query: ElevenLabsContracts3.V1.TextToSpeech.Stream.WithTimestamps.Request.CreateQuery,
                 _ request: ElevenLabsContracts3.V1.TextToSpeech.Stream.WithTimestamps.Request.Create
-            ) async throws(ElevenLabs.Failure) -> HTTP.Stream<ElevenLabs.StreamingAudioChunkWithTimestampsResponseModel, ElevenLabs.Failure>
+            ) async throws(ElevenLabs.Failure) -> Async.Sequence.Witness<ElevenLabs.StreamingAudioChunkWithTimestampsResponseModel, ElevenLabs.Failure>
         }
     }
 }

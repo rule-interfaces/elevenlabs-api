@@ -1,9 +1,8 @@
+public import Async_Sequence
 public import ElevenLabs_Contracts_3
 public import ElevenLabs_Types_1
 public import ElevenLabs_Types_2
 public import ElevenLabs_Types_3
-public import HTTP
-public import HTTP_Router_Interface
 
 extension ElevenLabs.Path.V1.TextToSpeech.Item.Stream {
     public struct WithTimestamps: Sendable {
@@ -35,7 +34,7 @@ extension ElevenLabs.Path.V1.TextToSpeech.Item.Stream.WithTimestamps {
         applyTextNormalization: ElevenLabsContracts3.V1.TextToSpeech.Stream.WithTimestamps.Request.Create.ApplyTextNormalization? = nil,
         applyLanguageTextNormalization: Bool? = nil,
         audioEffects: ElevenLabs.EffectsSpecInput? = nil
-    ) async throws(ElevenLabs.Failure) -> HTTP.Stream<ElevenLabs.StreamingAudioChunkWithTimestampsResponseModel, ElevenLabs.Failure> {
+    ) async throws(ElevenLabs.Failure) -> Async.Sequence.Witness<ElevenLabs.StreamingAudioChunkWithTimestampsResponseModel, ElevenLabs.Failure> {
         try await self.contract.v1.textToSpeech.stream.withTimestamps.create(
             voiceId: self.voiceId,
             ElevenLabsContracts3.V1.TextToSpeech.Stream.WithTimestamps.Request.CreateQuery(

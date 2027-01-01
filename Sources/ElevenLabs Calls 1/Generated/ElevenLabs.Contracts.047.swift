@@ -1,9 +1,8 @@
+public import Async_Sequence
 public import ElevenLabs_Contracts_3
 public import ElevenLabs_Types_1
 public import ElevenLabs_Types_2
 public import ElevenLabs_Types_3
-public import HTTP
-public import HTTP_Router_Interface
 
 extension ElevenLabs.Path.V1.TextToDialogue.Stream {
     public struct WithTimestamps: Sendable {
@@ -32,7 +31,7 @@ extension ElevenLabs.Path.V1.TextToDialogue.Stream.WithTimestamps {
         previousText: String? = nil,
         futureText: String? = nil,
         audioEffects: ElevenLabs.EffectsSpecInput? = nil
-    ) async throws(ElevenLabs.Failure) -> HTTP.Stream<ElevenLabs.StreamingAudioChunkWithTimestampsAndVoiceSegmentsResponseModel, ElevenLabs.Failure> {
+    ) async throws(ElevenLabs.Failure) -> Async.Sequence.Witness<ElevenLabs.StreamingAudioChunkWithTimestampsAndVoiceSegmentsResponseModel, ElevenLabs.Failure> {
         try await self.contract.v1.textToDialogue.stream.withTimestamps.create(
             ElevenLabsContracts3.V1.TextToDialogue.Stream.WithTimestamps.Request.CreateQuery(outputFormat: outputFormat, enableLogging: enableLogging),
             ElevenLabsContracts3.V1.TextToDialogue.Stream.WithTimestamps.Request.Create(

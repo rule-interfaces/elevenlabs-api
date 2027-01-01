@@ -1,3 +1,4 @@
+public import Async_Sequence
 public import Byte
 public import ElevenLabs_Types
 public import ElevenLabs_Types_1
@@ -25,7 +26,7 @@ extension ElevenLabsContracts3.V1.TextToSpeech {
                 voiceId: String,
                 _ query: ElevenLabsContracts3.V1.TextToSpeech.Stream.RequestValues.CallAsFunctionQuery,
                 _ request: ElevenLabsContracts3.V1.TextToSpeech.Stream.RequestValues.CallAsFunction
-            ) async throws(ElevenLabs.Failure) -> HTTP.Stream<[Byte], ElevenLabs.Failure>
+            ) async throws(ElevenLabs.Failure) -> Async.Sequence.Witness<[Byte], ElevenLabs.Failure>
         }
     }
 }

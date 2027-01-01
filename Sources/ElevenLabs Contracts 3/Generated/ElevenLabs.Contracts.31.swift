@@ -1,3 +1,4 @@
+public import Async_Sequence
 public import Byte
 public import ElevenLabs_Types
 public import ElevenLabs_Types_1
@@ -24,7 +25,7 @@ extension ElevenLabsContracts3.V1.TextToDialogue {
             func create(
                 _ query: ElevenLabsContracts3.V1.TextToDialogue.Stream.Request.CreateQuery,
                 _ request: ElevenLabsContracts3.V1.TextToDialogue.Stream.Request.Create
-            ) async throws(ElevenLabs.Failure) -> HTTP.Stream<[Byte], ElevenLabs.Failure>
+            ) async throws(ElevenLabs.Failure) -> Async.Sequence.Witness<[Byte], ElevenLabs.Failure>
         }
     }
 }
