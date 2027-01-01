@@ -326,7 +326,6 @@ let package = Package(
                 .product(name: "HTTP Router JSON", package: "http-router"),
                 .product(name: "HTTP Router Multipart", package: "http-router"),
                 .product(name: "HTTP Router Reply", package: "http-router"),
-                .product(name: "HTTP Router Stream", package: "http-router"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
                 .product(name: "Interface", package: "interface"),
                 .product(name: "JSON", package: "json"),
